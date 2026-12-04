@@ -12,11 +12,23 @@
     <description><![CDATA[ Minecraft 教育版と統合版のファイルの相互移行 教育版と統合版はベースは同じであるものの、そのままではインポートすることができません。 マインクラフトカップの作品等は公開されていますが、教育版であるため統合版では開くことができません。 一方で、教育版は学校での利用や CoderDojo のような場所が近所になければ利用するのは (費用面でも) 簡単ではありません。 完全にインポートできるわけではない 当然ながら、教育版には統合版とは異なる要素が含まれていますし、統合版は教育版よりもリリースも先に行われているため、ある時点では教育版には無い要素があります。 そのため、インポートしたときに... ]]></description>
     <pubDate>Mon, 07 Sep 2026 00:00:00 GMT</pubDate>
   </item><item>
+    <title>Version Disambiguation 日本語機械翻訳</title>
+    <link>https://docs.self-taught-code-tokushima.com/minecraft/ScriptAPI/translated_docs/Version-Disambiguation-(from-Microsfot-Learn)</link>
+    <guid>https://docs.self-taught-code-tokushima.com/minecraft/ScriptAPI/translated_docs/Version-Disambiguation-(from-Microsfot-Learn)</guid>
+    <description><![CDATA[  このドキュメントは公式を機械翻訳したものです Version Disambiguation | Microsoft Learn 公式ページが日本語の機械翻訳に対応していなかったので一時的にこちらに複製しています。内容は更新されている可能性があるので、上記の公式のページも参照してください。 バージョン 判別 各種アドオンパックのJSONファイルには、それぞれ異なるバージョン情報が記載されています。 format_version と version の違い、あるいは min_engine_version や base_game_version について疑問に思ったことはありませんか？ なぜこれほ... ]]></description>
+    <pubDate>Tue, 21 Jul 2026 00:00:00 GMT</pubDate>
+  </item><item>
     <title>リファレンスボードツール</title>
     <link>https://docs.self-taught-code-tokushima.com/Tools/reference-board-tools</link>
     <guid>https://docs.self-taught-code-tokushima.com/Tools/reference-board-tools</guid>
     <description><![CDATA[ ゲーム制作をする際には、ゲームのアートスタイルや、キャラクター、NPC、オブジェクトにいたるまであらゆるものの、リファレンスを収集・整理しながら進めることになります。 ホワイトボードアプリやマインドマップツールを使うこともありますし、Mac ならフリーボードアプリが使えます。 ここでは、専用のアプリケーションを紹介します。自分に合ったものを試してみてください。 アプリ名無料で使えるかPureRef無料で利用可 (寄付してもいい)DarkRef無料で利用可 (同期機能を使わない場合)FrameRefトライアル後は有料 ($19 買い切り)Kuadro無料で利用可 PureRef PureRef ... ]]></description>
     <pubDate>Wed, 15 Jul 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>TypeScript プロジェクトで Entity の雛形を作る</title>
+    <link>https://docs.self-taught-code-tokushima.com/minecraft/ScriptAPI/create-entity-scaffold-in-ts-project</link>
+    <guid>https://docs.self-taught-code-tokushima.com/minecraft/ScriptAPI/create-entity-scaffold-in-ts-project</guid>
+    <description><![CDATA[ Entity は JSON ファイルを書くだけではあるのですが、一から作ったり、モデルを使ったりする場合は自分で設定を書くのは面倒です。 エンティティ追加の概要 | Microsoft Learn 今回は公式のツールを使って、雛形を簡単に作成します。 ここでは以下の 2 つの方法を利用します。 Blockbench を利用する Minecraft Creator Tools を利用する Blockbench で作成する サンプルのプロジェクトを作っておく TypeScript Starter のプロジェクトを作成します。初期状態では以下のようになっています。 EntityTest ├───be... ]]></description>
+    <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
   </item><item>
     <title>STC/T Resources</title>
     <link>https://docs.self-taught-code-tokushima.com/</link>
@@ -53,18 +65,6 @@
     <guid>https://docs.self-taught-code-tokushima.com/minecraft/minecraft-docs-and-references</guid>
     <description><![CDATA[ Microsoft Learn Minecraft: Bedrock Edition Creator Documentation | Microsoft Learn ポータルサイト。各種ドキュメント、サンプルやトレーニングへのリンクが集まっている。 Script API Reference Documentation | Microsoft Learn Script API のリファレンス 内部には以下の完全な API ドキュメンテーションもある Reference Documentation Overview | Microsoft Learn Script のサンプル集 microsoft... ]]></description>
     <pubDate>Thu, 25 Jun 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Windows に Node.js をインストールする</title>
-    <link>https://docs.self-taught-code-tokushima.com/Tools/installing-nodejs-to-windows</link>
-    <guid>https://docs.self-taught-code-tokushima.com/Tools/installing-nodejs-to-windows</guid>
-    <description><![CDATA[ nvm を使って複数バージョンを管理する場合はこちら nodejs-with-nvm-windows Node.js を Windows にインストールする Linux や macOS の場合は多くのインストールの選択肢がありますが、Windows の場合は標準的な方法がインストーラーを使ったものしかありません。 複数バージョンを管理する nvm 複数バージョンの Node.js を管理する nvm (Node version manager) は Windows にも実装がいくつか存在しますが、いずれも開発はアクティブではありません。 nodejs-with-nvm-windows で利用し... ]]></description>
-    <pubDate>Fri, 19 Jun 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>OpenCode の Windows へのインストール</title>
-    <link>https://docs.self-taught-code-tokushima.com/Tools/opencode-windows</link>
-    <guid>https://docs.self-taught-code-tokushima.com/Tools/opencode-windows</guid>
-    <description><![CDATA[ 🚧 執筆時はまだデスクトップ版がベータなので、ターミナル版について記載しています インストール OpenCode | ダウンロード npm i -g opencode-ai Node.js のインストールがまだの場合は installing-nodejs-to-windows を参照してください。 opencode インストールが完了し、上記のコマンドを打つと、opencode が起動します。 設定ファイル %USERPROFILE%\.config\opencode に設定ファイルの保存場所があります。 そこにある opencode.jsonc がメインの設定ファイルです。 おそらく最初は... ]]></description>
-    <pubDate>Thu, 18 Jun 2026 00:00:00 GMT</pubDate>
   </item>
     </channel>
   </rss>
