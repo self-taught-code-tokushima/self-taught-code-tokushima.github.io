@@ -6,6 +6,18 @@
       <description>最新の10件 on Self-Taught CODE Tokushima Resources</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
+    <title>Ternary Bonsai 27B</title>
+    <link>https://docs.self-taught-code-tokushima.com/AI/llm-for-laptop/ternary-bonsai-27b</link>
+    <guid>https://docs.self-taught-code-tokushima.com/AI/llm-for-laptop/ternary-bonsai-27b</guid>
+    <description><![CDATA[ Ternary Bonsai 27B prism-ml/Ternary-Bonsai-2.5-27B-GGUF · Hugging Face 動作確認した環境 RTX 4070 Laptop (8GB VRAM) Windows 11 Home メモリ 32GB どんなモデルか 2026年11月に公開されている Qwen3.8 27B がベースで、大きく圧縮している コーデイングがかなり強い Qwen2.5-Coder 7B と比べると世代が違う感じ 前提 NVIDIA ドライバを最新に更新 Git for Windows をインストール済み（git --version で確認） SSD の空... ]]></description>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>RGB MoCap の導入手順</title>
+    <link>https://docs.self-taught-code-tokushima.com/AI/rgb-mocap</link>
+    <guid>https://docs.self-taught-code-tokushima.com/AI/rgb-mocap</guid>
+    <description><![CDATA[ RGB MoCap toyxyz/toyxyz_RGBMocap: Native Windows video motion capture, contact correction, humanoid retargeting, and FBX/VMD export. ]]></description>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
     <title>教育版と統合版のワークフロー</title>
     <link>https://docs.self-taught-code-tokushima.com/minecraft/education-bedrock-workflow</link>
     <guid>https://docs.self-taught-code-tokushima.com/minecraft/education-bedrock-workflow</guid>
@@ -53,18 +65,6 @@
     <guid>https://docs.self-taught-code-tokushima.com/AI/local-llm</guid>
     <description><![CDATA[ ここでは、皆さんのローカルで利用できる LLM を探すためのツールを紹介します。 uv や node がインストールされている PCであれば、インストールされている方で whichllm や LLM Checker を実行した方が面白い結果を得られると思います。 ブラウザから GPU を指定してさっと確認したい場合は Can I Run AI locally? を実行してみてください。 あくまで参考としていろいろ調べてみてください 初めてローカル LLM を触るような場合には、情報が多すぎて何を選べばいいかわからないと思います。 インターネットにある「使ってみた」モデルは、自分の PC に合わ... ]]></description>
     <pubDate>Tue, 30 Jun 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>PowerShell コマンド</title>
-    <link>https://docs.self-taught-code-tokushima.com/Tools/powershell-commands</link>
-    <guid>https://docs.self-taught-code-tokushima.com/Tools/powershell-commands</guid>
-    <description><![CDATA[ 利用ポートを調べる # ポートが 8080 の場合 Get-NetTCPConnection -LocalPort 8080 # 利用しているプロセスだけ知りたい Get-NetTCPConnection -LocalPort 8080 | Select-Object OwningProcess Windows PowerShellでポートを使用しているプロセスを特定し、終了する方法 Windows - Qiita シンボリックリンク New-Item -ItemType SymbolicLink -Path リンク先 -Value リンク元 New-Item (Microsoft.Power... ]]></description>
-    <pubDate>Thu, 25 Jun 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Minecraft BE 開発関連の資料</title>
-    <link>https://docs.self-taught-code-tokushima.com/minecraft/minecraft-docs-and-references</link>
-    <guid>https://docs.self-taught-code-tokushima.com/minecraft/minecraft-docs-and-references</guid>
-    <description><![CDATA[ Microsoft Learn Minecraft: Bedrock Edition Creator Documentation | Microsoft Learn ポータルサイト。各種ドキュメント、サンプルやトレーニングへのリンクが集まっている。 Script API Reference Documentation | Microsoft Learn Script API のリファレンス 内部には以下の完全な API ドキュメンテーションもある Reference Documentation Overview | Microsoft Learn Script のサンプル集 microsoft... ]]></description>
-    <pubDate>Thu, 25 Jun 2026 00:00:00 GMT</pubDate>
   </item>
     </channel>
   </rss>
