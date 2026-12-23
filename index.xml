@@ -6,6 +6,24 @@
       <description>最新の10件 on Self-Taught CODE Tokushima Resources</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
+    <title>アニメーション素材</title>
+    <link>https://docs.self-taught-code-tokushima.com/GameAssets/3D/Animation</link>
+    <guid>https://docs.self-taught-code-tokushima.com/GameAssets/3D/Animation</guid>
+    <description><![CDATA[ Universal Animation Library Universal Animation Library は、Quaternius が配布する 3D キャラクター向けのアニメーション素材集です。120 種類以上のアニメーションが、Unreal Engine・Godot・Unity で利用できる形式で書き出されています。汎用的なヒューマノイドリグに合わせて作られているため、リターゲットして利用できます。 主な特徴 収録モーション: 8 方向の移動、ジョグ、スプリント、押す、這う、泳ぐ、座る、死亡などに加え、戦闘・銃・エモートなども収録 ルートモーション: 有効なものと無効なものの 2 バー... ]]></description>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>3Dモデル素材</title>
+    <link>https://docs.self-taught-code-tokushima.com/GameAssets/3D/Model</link>
+    <guid>https://docs.self-taught-code-tokushima.com/GameAssets/3D/Model</guid>
+    <description><![CDATA[ Human Base Meshes Human Base Meshes は、Blender 公式のデモファイルとして無料配布されている、人体のベースメッシュ集です。Blender Studio と Blender コミュニティによって提供されており、この記事で扱うバージョンは v1.4.1 です。人型キャラクターのモデリングやスカルプトを始めるための土台として利用できます。 主な特徴 収録内容: 全 25 点。平面ベースの Planar、基本的な形状の Primitives、リアル寄りの Realistic、デフォルメ調の Stylized の 4 カテゴリに分かれています。 モデルの種類: ... ]]></description>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>BGM・SE素材サイト</title>
+    <link>https://docs.self-taught-code-tokushima.com/GameAssets/Sounds</link>
+    <guid>https://docs.self-taught-code-tokushima.com/GameAssets/Sounds</guid>
+    <description><![CDATA[ ゲームで使えるBGM・SE素材サイト一覧 方針: 無料は幅広く。有料は運営・実績がはっきりしたものだけ。ライセンスは変わるので、使う直前に公式規約を確認すること。特に「動画OK」と「ゲーム組み込み・販売OK」は別物。 ゲームの音を組む3層の考え方 25+ サイト｜フリー音源で土台を作る: 国内定番の「効果音ラボ」「DOVA-SYNDROME」と海外の「Sonniss GDC（200GB超）」「Kenney」を組み合わせれば、プロトタイプから商用インディーまでほぼ無料で賄えます。 11 ストア｜有料アセットで統一感を出す: 「Unity Asset Store」「Ovani Sound」「BOO... ]]></description>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
     <title>Ternary Bonsai 27B</title>
     <link>https://docs.self-taught-code-tokushima.com/AI/llm-for-laptop/ternary-bonsai-27b</link>
     <guid>https://docs.self-taught-code-tokushima.com/AI/llm-for-laptop/ternary-bonsai-27b</guid>
@@ -47,24 +65,6 @@
     <guid>https://docs.self-taught-code-tokushima.com/</guid>
     <description><![CDATA[ STC/T Resources Self-Taught CODE Tokushima のリソースサイトへようこそ。 カテゴリ Unity - Unity ゲーム開発に関するドキュメント UnrealEngine - Unreal Engine ゲーム開発に関するドキュメント Minecraft - Minecraft 関連のドキュメント Roblox - Roblox 開発に関するドキュメント Tools - 各種ツールの使い方 Research - 調査・研究 . ]]></description>
     <pubDate>Fri, 10 Jul 2026 07:43:48 GMT</pubDate>
-  </item><item>
-    <title>Blockbench MCP サーバーの使い方</title>
-    <link>https://docs.self-taught-code-tokushima.com/minecraft/Blockbench/blockbench-mcp</link>
-    <guid>https://docs.self-taught-code-tokushima.com/minecraft/Blockbench/blockbench-mcp</guid>
-    <description><![CDATA[ 環境 バージョンOS: Windows 1125H2Blockbench5.1.4blockbench-mcp-pluginv1.6.1Node.jsv26.4.0 Blockbech 用の MCP サーバー jasonjgardner/blockbench-mcp-plugin: Adds MCP server to Blockbench 調査するといくつか候補が見つかりますが、比較的更新もされており⭐数も多いこちらを利用します。 導入方法 Blockbench のプラグインとして利用 公式の README にもある jasonjgardner.github.io/blockbench-mc... ]]></description>
-    <pubDate>Wed, 08 Jul 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Sciript API の TypeScript 開発環境</title>
-    <link>https://docs.self-taught-code-tokushima.com/minecraft/ScriptAPI/script-api-with-typescript-dev-env</link>
-    <guid>https://docs.self-taught-code-tokushima.com/minecraft/ScriptAPI/script-api-with-typescript-dev-env</guid>
-    <description><![CDATA[ Minecraft Creator Tools (mctools) Minecraft Creator Tools @minecraft/creator-tools - npm Mojang/minecraft-creator-tools: A set of tools for creating content and add-ons for Minecraft Bedrock Edition. ]]></description>
-    <pubDate>Mon, 06 Jul 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>ローカルで利用できる LLM を調べるツール</title>
-    <link>https://docs.self-taught-code-tokushima.com/AI/local-llm</link>
-    <guid>https://docs.self-taught-code-tokushima.com/AI/local-llm</guid>
-    <description><![CDATA[ ここでは、皆さんのローカルで利用できる LLM を探すためのツールを紹介します。 uv や node がインストールされている PCであれば、インストールされている方で whichllm や LLM Checker を実行した方が面白い結果を得られると思います。 ブラウザから GPU を指定してさっと確認したい場合は Can I Run AI locally? を実行してみてください。 あくまで参考としていろいろ調べてみてください 初めてローカル LLM を触るような場合には、情報が多すぎて何を選べばいいかわからないと思います。 インターネットにある「使ってみた」モデルは、自分の PC に合わ... ]]></description>
-    <pubDate>Tue, 30 Jun 2026 00:00:00 GMT</pubDate>
   </item>
     </channel>
   </rss>
