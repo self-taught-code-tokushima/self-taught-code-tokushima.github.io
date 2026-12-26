@@ -6,6 +6,24 @@
       <description>最新の10件 on Self-Taught CODE Tokushima Resources</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
+    <title>STC/T Resources</title>
+    <link>https://docs.self-taught-code-tokushima.com/</link>
+    <guid>https://docs.self-taught-code-tokushima.com/</guid>
+    <description><![CDATA[ STC/T Resources Self-Taught CODE Tokushima のリソースサイトへようこそ。 カテゴリ Unity - Unity ゲーム開発に関するドキュメント UnrealEngine - Unreal Engine ゲーム開発に関するドキュメント Godot - Godot Engine ゲーム開発に関するドキュメント Minecraft - Minecraft 関連のドキュメント Roblox - Roblox 開発に関するドキュメント Tools - 各種ツールの使い方 Research - 調査・研究 . ]]></description>
+    <pubDate>Sat, 26 Dec 2026 06:09:12 GMT</pubDate>
+  </item><item>
+    <title>Godot Engine</title>
+    <link>https://docs.self-taught-code-tokushima.com/Godot/</link>
+    <guid>https://docs.self-taught-code-tokushima.com/Godot/</guid>
+    <description><![CDATA[ Godot Engine Godot Engine に関するドキュメントをまとめるカテゴリです。 環境構築 Godot Launcher を使った Godot Engine のインストール - Godot Launcher を用いて最新版の Godot Engine を導入する手順 . ]]></description>
+    <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Godot Launcher を使った Godot Engine のインストール</title>
+    <link>https://docs.self-taught-code-tokushima.com/Godot/install-with-godot-launcher</link>
+    <guid>https://docs.self-taught-code-tokushima.com/Godot/install-with-godot-launcher</guid>
+    <description><![CDATA[ Godot Launcher とは Godot Launcher は、Godot Engine のバージョン管理やプロジェクトごとのエディター設定をまとめて管理できるオープンソースのランチャーアプリです。 公式リリース（安定版・プレリリース）やカスタムビルドの Godot エディターを複数バージョン並べて管理できる Standard（GDScript 向け）と .NET（C# 向け）の両ビルドを簡単に切り替えられる プロジェクトごとにエディターバージョン・設定を個別に管理できる Git / GitHub や外部コードエディター（VS Code など）との連携がしやすい 動作確認した環境 Win... ]]></description>
+    <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
     <title>アニメーション素材</title>
     <link>https://docs.self-taught-code-tokushima.com/GameAssets/3D/Animation</link>
     <guid>https://docs.self-taught-code-tokushima.com/GameAssets/3D/Animation</guid>
@@ -47,24 +65,6 @@
     <guid>https://docs.self-taught-code-tokushima.com/minecraft/ScriptAPI/translated_docs/Version-Disambiguation-(from-Microsfot-Learn)</guid>
     <description><![CDATA[  このドキュメントは公式を機械翻訳したものです Version Disambiguation | Microsoft Learn 公式ページが日本語の機械翻訳に対応していなかったので一時的にこちらに複製しています。内容は更新されている可能性があるので、上記の公式のページも参照してください。 バージョン 判別 各種アドオンパックのJSONファイルには、それぞれ異なるバージョン情報が記載されています。 format_version と version の違い、あるいは min_engine_version や base_game_version について疑問に思ったことはありませんか？ なぜこれほ... ]]></description>
     <pubDate>Tue, 21 Jul 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>リファレンスボードツール</title>
-    <link>https://docs.self-taught-code-tokushima.com/Tools/reference-board-tools</link>
-    <guid>https://docs.self-taught-code-tokushima.com/Tools/reference-board-tools</guid>
-    <description><![CDATA[ ゲーム制作をする際には、ゲームのアートスタイルや、キャラクター、NPC、オブジェクトにいたるまであらゆるものの、リファレンスを収集・整理しながら進めることになります。 ホワイトボードアプリやマインドマップツールを使うこともありますし、Mac ならフリーボードアプリが使えます。 ここでは、専用のアプリケーションを紹介します。自分に合ったものを試してみてください。 アプリ名無料で使えるかPureRef無料で利用可 (寄付してもいい)DarkRef無料で利用可 (同期機能を使わない場合)FrameRefトライアル後は有料 ($19 買い切り)Kuadro無料で利用可 PureRef PureRef ... ]]></description>
-    <pubDate>Wed, 15 Jul 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>TypeScript プロジェクトで Entity の雛形を作る</title>
-    <link>https://docs.self-taught-code-tokushima.com/minecraft/ScriptAPI/create-entity-scaffold-in-ts-project</link>
-    <guid>https://docs.self-taught-code-tokushima.com/minecraft/ScriptAPI/create-entity-scaffold-in-ts-project</guid>
-    <description><![CDATA[ Entity は JSON ファイルを書くだけではあるのですが、一から作ったり、モデルを使ったりする場合は自分で設定を書くのは面倒です。 エンティティ追加の概要 | Microsoft Learn 今回は公式のツールを使って、雛形を簡単に作成します。 ここでは以下の 2 つの方法を利用します。 Blockbench を利用する Minecraft Creator Tools を利用する Blockbench で作成する サンプルのプロジェクトを作っておく TypeScript Starter のプロジェクトを作成します。初期状態では以下のようになっています。 EntityTest ├───be... ]]></description>
-    <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>STC/T Resources</title>
-    <link>https://docs.self-taught-code-tokushima.com/</link>
-    <guid>https://docs.self-taught-code-tokushima.com/</guid>
-    <description><![CDATA[ STC/T Resources Self-Taught CODE Tokushima のリソースサイトへようこそ。 カテゴリ Unity - Unity ゲーム開発に関するドキュメント UnrealEngine - Unreal Engine ゲーム開発に関するドキュメント Minecraft - Minecraft 関連のドキュメント Roblox - Roblox 開発に関するドキュメント Tools - 各種ツールの使い方 Research - 調査・研究 . ]]></description>
-    <pubDate>Fri, 10 Jul 2026 07:43:48 GMT</pubDate>
   </item>
     </channel>
   </rss>
