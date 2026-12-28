@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr"><head><title>Unity 経験者のための Godot Engine 機能比較</title><meta charset="utf-8"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM Plex Sans JP:wght@400;700&amp;family=IBM Plex Sans JP:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Self-Taught CODE Tokushima Resources"/><meta property="og:title" content="Unity 経験者のための Godot Engine 機能比較"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Unity 経験者のための Godot Engine 機能比較"/><meta name="twitter:description" content="この記事は、Unity での開発経験がある方に向けて、Unity の概念や機能を手がかりに Godot Engine の設計思想と機能 を理解するための比較ガイドです。 「Unity で言う〇〇は、Godot ではどう考えるのか？」「乗り換え・併用時に最初に戸惑いやすいポイントは何か？」を中心に整理しています。 1."/><meta property="og:description" content="この記事は、Unity での開発経験がある方に向けて、Unity の概念や機能を手がかりに Godot Engine の設計思想と機能 を理解するための比較ガイドです。 「Unity で言う〇〇は、Godot ではどう考えるのか？」「乗り換え・併用時に最初に戸惑いやすいポイントは何か？」を中心に整理しています。 1."/><meta property="og:image:alt" content="この記事は、Unity での開発経験がある方に向けて、Unity の概念や機能を手がかりに Godot Engine の設計思想と機能 を理解するための比較ガイドです。 「Unity で言う〇〇は、Godot ではどう考えるのか？」「乗り換え・併用時に最初に戸惑いやすいポイントは何か？」を中心に整理しています。 1."/><meta property="twitter:domain" content="docs.self-taught-code-tokushima.com"/><meta property="og:url" content="https://docs.self-taught-code-tokushima.com/Godot/unity-vs-godot"/><meta property="twitter:url" content="https://docs.self-taught-code-tokushima.com/Godot/unity-vs-godot"/><link rel="icon" href="../static/icon.png"/><meta name="description" content="この記事は、Unity での開発経験がある方に向けて、Unity の概念や機能を手がかりに Godot Engine の設計思想と機能 を理解するための比較ガイドです。 「Unity で言う〇〇は、Godot ではどう考えるのか？」「乗り換え・併用時に最初に戸惑いやすいポイントは何か？」を中心に整理しています。 1."/><meta name="generator" content="Quartz"/><link href="../index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiL2hvbWUvcnVubmVyL3dvcmsvc3RjLWRvY3Mvc3RjLWRvY3MvcXVhcnR6L2NvbXBvbmVudHMvc3R5bGVzIiwic291cmNlcyI6WyJtZXJtYWlkLmlubGluZS5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFHRjtFQUNFOzs7QUFLRjtFQUNFO0VBQ0E7OztBQUlKO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTs7QUFJRjtFQUNFO0VBQ0E7RUFDQSIsInNvdXJjZXNDb250ZW50IjpbIi5leHBhbmQtYnV0dG9uIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbG9hdDogcmlnaHQ7XG4gIHBhZGRpbmc6IDAuNHJlbTtcbiAgbWFyZ2luOiAwLjNyZW07XG4gIHJpZ2h0OiAwOyAvLyBOT1RFOiByaWdodCB3aWxsIGJlIHNldCBpbiBtZXJtYWlkLmlubGluZS50c1xuICBjb2xvcjogdmFyKC0tZ3JheSk7XG4gIGJvcmRlci1jb2xvcjogdmFyKC0tZGFyayk7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWxpZ2h0KTtcbiAgYm9yZGVyOiAxcHggc29saWQ7XG4gIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgb3BhY2l0eTogMDtcbiAgdHJhbnNpdGlvbjogMC4ycztcblxuICAmID4gc3ZnIHtcbiAgICBmaWxsOiB2YXIoLS1saWdodCk7XG4gICAgZmlsdGVyOiBjb250cmFzdCgwLjMpO1xuICB9XG5cbiAgJjpob3ZlciB7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGJvcmRlci1jb2xvcjogdmFyKC0tc2Vjb25kYXJ5KTtcbiAgfVxuXG4gICY6Zm9jdXMge1xuICAgIG91dGxpbmU6IDA7XG4gIH1cbn1cblxucHJlIHtcbiAgJjpob3ZlciA+IC5leHBhbmQtYnV0dG9uIHtcbiAgICBvcGFjaXR5OiAxO1xuICAgIHRyYW5zaXRpb246IDAuMnM7XG4gIH1cbn1cblxuI21lcm1haWQtY29udGFpbmVyIHtcbiAgcG9zaXRpb246IGZpeGVkO1xuICBjb250YWluOiBsYXlvdXQ7XG4gIHotaW5kZXg6IDk5OTtcbiAgbGVmdDogMDtcbiAgdG9wOiAwO1xuICB3aWR0aDogMTAwdnc7XG4gIGhlaWdodDogMTAwdmg7XG4gIG92ZXJmbG93OiBoaWRkZW47XG4gIGRpc3BsYXk6IG5vbmU7XG4gIGJhY2tkcm9wLWZpbHRlcjogYmx1cig0cHgpO1xuICBiYWNrZ3JvdW5kOiByZ2JhKDAsIDAsIDAsIDAuNSk7XG5cbiAgJi5hY3RpdmUge1xuICAgIGRpc3BsYXk6IGlubGluZS1ibG9jaztcbiAgfVxuXG4gICYgPiAjbWVybWFpZC1zcGFjZSB7XG4gICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gICAgYm9yZGVyLXJhZGl1czogNXB4O1xuICAgIHBvc2l0aW9uOiBmaXhlZDtcbiAgICB0b3A6IDUwJTtcbiAgICBsZWZ0OiA1MCU7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGUoLTUwJSwgLTUwJSk7XG4gICAgaGVpZ2h0OiA4MHZoO1xuICAgIHdpZHRoOiA4MHZ3O1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG5cbiAgICAmID4gLm1lcm1haWQtY29udGVudCB7XG4gICAgICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gICAgICB0cmFuc2Zvcm0tb3JpZ2luOiAwIDA7XG4gICAgICB0cmFuc2l0aW9uOiB0cmFuc2Zvcm0gMC4xcyBlYXNlO1xuICAgICAgb3ZlcmZsb3c6IHZpc2libGU7XG4gICAgICBtaW4taGVpZ2h0OiAyMDBweDtcbiAgICAgIG1pbi13aWR0aDogMjAwcHg7XG5cbiAgICAgIHByZSB7XG4gICAgICAgIG1hcmdpbjogMDtcbiAgICAgICAgYm9yZGVyOiBub25lO1xuICAgICAgfVxuXG4gICAgICBzdmcge1xuICAgICAgICBtYXgtd2lkdGg6IG5vbmU7XG4gICAgICAgIGhlaWdodDogYXV0bztcbiAgICAgIH1cbiAgICB9XG5cbiAgICAmID4gLm1lcm1haWQtY29udHJvbHMge1xuICAgICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgICAgYm90dG9tOiAyMHB4O1xuICAgICAgcmlnaHQ6IDIwcHg7XG4gICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgZ2FwOiA4cHg7XG4gICAgICBwYWRkaW5nOiA4cHg7XG4gICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgYm9yZGVyLXJhZGl1czogNnB4O1xuICAgICAgYm94LXNoYWRvdzogMCAycHggNHB4IHJnYmEoMCwgMCwgMCwgMC4xKTtcbiAgICAgIHotaW5kZXg6IDI7XG5cbiAgICAgIC5tZXJtYWlkLWNvbnRyb2wtYnV0dG9uIHtcbiAgICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICAgICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgICAgIHdpZHRoOiAzMnB4O1xuICAgICAgICBoZWlnaHQ6IDMycHg7XG4gICAgICAgIHBhZGRpbmc6IDA7XG4gICAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgICAgY29sb3I6IHZhcigtLWRhcmspO1xuICAgICAgICBib3JkZXItcmFkaXVzOiA0cHg7XG4gICAgICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICAgICAgZm9udC1zaXplOiAxNnB4O1xuICAgICAgICBmb250LWZhbWlseTogdmFyKC0tYm9keUZvbnQpO1xuICAgICAgICB0cmFuc2l0aW9uOiBhbGwgMC4ycyBlYXNlO1xuXG4gICAgICAgICY6aG92ZXIge1xuICAgICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIH1cblxuICAgICAgICAmOmFjdGl2ZSB7XG4gICAgICAgICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDFweCk7XG4gICAgICAgIH1cblxuICAgICAgICAvLyBTdHlsZSB0aGUgcmVzZXQgYnV0dG9uIGRpZmZlcmVudGx5XG4gICAgICAgICY6bnRoLWNoaWxkKDIpIHtcbiAgICAgICAgICB3aWR0aDogYXV0bztcbiAgICAgICAgICBwYWRkaW5nOiAwIDEycHg7XG4gICAgICAgICAgZm9udC1zaXplOiAxNHB4O1xuICAgICAgICB9XG4gICAgICB9XG4gICAgfVxuICB9XG59XG4iXX0= */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../static/contentIndex.json").then(data => data.json())</script><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://docs.self-taught-code-tokushima.com/index.xml"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://docs.self-taught-code-tokushima.com/Godot/unity-vs-godot-og-image.webp"/><meta property="og:image:url" content="https://docs.self-taught-code-tokushima.com/Godot/unity-vs-godot-og-image.webp"/><meta name="twitter:image" content="https://docs.self-taught-code-tokushima.com/Godot/unity-vs-godot-og-image.webp"/><meta property="og:image:type" content="image/.webp"/></head><body data-slug="Godot/unity-vs-godot"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title desktop-only"><a href="..">Self-Taught CODE Tokushima Resources</a></h2><h2 class="page-title mobile-only"><a href="..">STC/T Resources</a></h2><div class="spacer mobile-only"></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 1rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>検索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="検索ワードを入力" placeholder="検索ワードを入力"/><div class="search-layout" data-preview="true"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="ダークモード"><title>ダークモード</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="ライトモード"><title>ライトモード</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="リーダーモード"><title>リーダーモード</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>!a.isFolder&amp;&amp;!b.isFolder||a.isFolder&amp;&amp;b.isFolder?a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;}):!a.isFolder&amp;&amp;b.isFolder?1:-1&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-52"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Contents</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-52" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../Godot/">Godot Engine</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>Unity 経験者のための Godot Engine 機能比較</a></div></nav><h1 class="article-title">Unity 経験者のための Godot Engine 機能比較</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-27T00:00:00.000Z">2026年12月27日</time><span>33 min read</span></p><ul class="tags"><li><a href="../tags/godot" class="internal tag-link">godot</a></li><li><a href="../tags/unity" class="internal tag-link">unity</a></li><li><a href="../tags/reference" class="internal tag-link">reference</a></li></ul></div></div><article class="popover-hint"><p>この記事は、<strong>Unity での開発経験がある方</strong>に向けて、Unity の概念や機能を手がかりに <strong>Godot Engine の設計思想と機能</strong> を理解するための比較ガイドです。</p>
+<p>「Unity で言う〇〇は、Godot ではどう考えるのか？」「乗り換え・併用時に最初に戸惑いやすいポイントは何か？」を中心に整理しています。</p>
+<hr/>
+<h2 id="1-はじめに比較の前提と全体サマリー">1. はじめに（比較の前提と全体サマリー）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-はじめに比較の前提と全体サマリー" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<blockquote class="callout info" data-callout="info">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>比較の前提バージョン </p></div>
+                  
+                </div>
+<div class="callout-content">
+<ul>
+<li><strong>Unity</strong>: Unity 6 系（Unity 6.3 LTS 相当）</li>
+<li><strong>Godot</strong>: Godot 4 系（Godot 4.8-stable 相当）</li>
+</ul>
+<p>Godot Engine の導入手順については <a href="../Godot/install-with-godot-launcher" class="internal alias" data-slug="Godot/install-with-godot-launcher">Godot Launcher を使った Godot Engine のインストール</a> を参照してください。</p>
+</div>
+</blockquote>
+<p>まずは全体像として、主要分野ごとの対応関係とポイントを俯瞰します。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>分野</th><th>Unity（6 系）</th><th>Godot（4 系）</th><th>Unity 経験者向けポイント</th></tr></thead><tbody><tr><td><strong>基本アーキテクチャ</strong></td><td><code>GameObject</code> + <code>Component</code></td><td><code>Node</code> + Scene Tree</td><td>コンポーネントの代わりに「役割別の専用ノード」を親子で組む</td></tr><tr><td><strong>再利用単位</strong></td><td>Prefab / Prefab Variant</td><td>Scene（ネスト・継承）</td><td>「シーン」と「プレハブ」の区別がなく、すべて同じ <code>.tscn</code></td></tr><tr><td><strong>データアセット</strong></td><td><code>ScriptableObject</code></td><td><code>Resource</code>（<code>.tres</code> / <code>.res</code>）</td><td><code>class_name</code> + <code>@export</code> でほぼ同じ感覚で扱える</td></tr><tr><td><strong>主要言語</strong></td><td>C#</td><td>GDScript / C#（.NET） / GDExtension</td><td>C# も使えるが、まずは軽快で資料の多い GDScript 推奨</td></tr><tr><td><strong>2D 開発</strong></td><td>3D 空間上の 2D（Box2D）</td><td>2D 専用エンジン（ピクセル座標）</td><td><strong>Y 軸が下向き・左上原点</strong>。座標系の違いに注意</td></tr><tr><td><strong>3D レンダリング</strong></td><td>URP / HDRP</td><td>Forward+ / Mobile / Compatibility</td><td><code>WorldEnvironment</code> 1 つで空・フォグ・ポストプロセスを管理</td></tr><tr><td><strong>物理エンジン</strong></td><td>PhysX / Box2D（v3 含む）</td><td>Jolt Physics（3D）/ Godot Physics 2D</td><td>Godot 4.6 から 3D は Jolt Physics がデフォルト</td></tr><tr><td><strong>アニメーション</strong></td><td>Animation / Animator / Timeline</td><td><code>AnimationPlayer</code> / <code>AnimationTree</code></td><td>任意プロパティやメソッド呼び出しを直接タイムライン制御できる</td></tr><tr><td><strong>UI システム</strong></td><td>uGUI / UI Toolkit</td><td><code>Control</code> ノード（一本化）</td><td>エディター自体も <code>Control</code> ノードで作られている</td></tr><tr><td><strong>オーディオ</strong></td><td>AudioSource / AudioMixer</td><td><code>AudioStreamPlayer</code> / Audio Bus</td><td>動的 BGM 遷移・レイヤー再生の仕組みが標準内蔵</td></tr><tr><td><strong>マルチプレイヤー</strong></td><td>Netcode + Unity Gaming Services</td><td>High-Level Multiplayer API（内蔵）</td><td>リレー・マッチメイキング等は外部サービスを組み合わせる</td></tr><tr><td><strong>VR / XR</strong></td><td>Meta XR SDK / XR Interaction Toolkit</td><td>OpenXR（標準統合）</td><td>モバイル VR（Meta Quest 等）へ標準対応。教材量は Unity が豊富</td></tr><tr><td><strong>コンソール対応</strong></td><td>公式対応（Switch / PS / Xbox）</td><td>W4 Games 等のミドルウェア経由</td><td>MIT ライセンスのため NDA 必須 SDK を本体に同梱できない</td></tr><tr><td><strong>ライセンス</strong></td><td>商用プロプライエタリ（収益上限あり）</td><td>MIT ライセンス（完全無料）</td><td>ロイヤリティ・収益上限・強制テレメトリなし</td></tr></tbody></table></div>
+<hr/>
+<h2 id="2-設計思想と基本アーキテクチャ">2. 設計思想と基本アーキテクチャ<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-設計思想と基本アーキテクチャ" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Unity 経験者が Godot に触れて最初に意識を切り替える必要があるのが、<strong>「GameObject にコンポーネントを付ける」設計から「Node をツリー状に組む」設計への変化</strong>です。</p>
+<h3 id="gameobject--component-vs-node--scene-tree">GameObject / Component vs Node / Scene Tree<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#gameobject--component-vs-node--scene-tree" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Unity では空の <code>GameObject</code> を箱として用意し、<code>Rigidbody</code> や <code>BoxCollider</code>、<code>MeshRenderer</code> といった複数の <code>Component</code> をフラットにアタッチして機能を作ります。</p>
+<p>一方、Godot では <strong><code>Node</code> が最初から特定の役割を持って継承ツリーを構成</strong>しており（例: <code>Node</code> → <code>Node3D</code> → <code>CollisionObject3D</code> → <code>PhysicsBody3D</code> → <code>CharacterBody3D</code>）、機能追加は <strong>子ノードとして別のノードをぶら下げる</strong> ことで表現します。</p>
+<p>例えばプレイヤーキャラクターを組み立てる場合、構成のイメージは次のようになります。</p>
+<ul>
+<li><strong>Unity</strong>
+<ul>
+<li><code>Player</code>（GameObject）
+<ul>
+<li><code>Transform</code></li>
+<li><code>CharacterController</code></li>
+<li><code>MeshFilter</code> / <code>MeshRenderer</code></li>
+<li><code>PlayerMovement.cs</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Godot</strong>
+<ul>
+<li><code>Player</code>（<code>CharacterBody3D</code> + <code>player.gd</code>）
+<ul>
+<li><code>MeshInstance3D</code>（見た目）</li>
+<li><code>CollisionShape3D</code>（当たり判定）</li>
+<li><code>Camera3D</code>（視点）</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>最も戸惑いやすい違い: 1 ノードにつきスクリプトは 1 つだけ </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Unity では 1 つの <code>GameObject</code> に <code>Health.cs</code>・<code>Inventory.cs</code>・<code>PlayerController.cs</code> のように複数のスクリプトを付けられますが、<strong>Godot では 1 つのノードにアタッチできるスクリプトは 1 つだけ</strong>です。</p>
+<p>責務を分割したい場合は、次のように設計するのが Godot 流です。</p>
+<ul>
+<li><code>HealthComponent</code> のような <strong>子ノード</strong>（<code>Node</code>）を作ってそれぞれにスクリプトをアタッチする</li>
+<li>データやロジックをカスタム <strong><code>Resource</code></strong> や独立クラスとして分離し、親スクリプトから <code>@export</code> で参照する</li>
+</ul>
+</div>
+</blockquote>
+<p>ライフサイクルメソッドの対応も最初に押さえておくとスムーズです。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Unity（<code>MonoBehaviour</code>）</th><th>Godot（<code>Node</code>）</th><th>呼び出されるタイミング</th></tr></thead><tbody><tr><td>コンストラクタ</td><td><code>_init()</code></td><td>オブジェクトがメモリ上に生成された直後（シーンツリー参加前）</td></tr><tr><td><code>OnEnable()</code> / 初期化</td><td><code>_enter_tree()</code></td><td>ノードがシーンツリーに追加されたとき</td></tr><tr><td><code>Awake()</code> / <code>Start()</code></td><td><code>_ready()</code></td><td><strong>自身とすべての子ノード</strong> がシーンツリーに入り準備完了したとき</td></tr><tr><td><code>Update()</code></td><td><code>_process(delta)</code></td><td>描画フレームごと（<code>delta</code> は前フレームからの経過秒）</td></tr><tr><td><code>FixedUpdate()</code></td><td><code>_physics_process(delta)</code></td><td>固定間隔の物理フレームごと（デフォルト 60 Hz）</td></tr><tr><td><code>OnDisable()</code> / <code>OnDestroy()</code></td><td><code>_exit_tree()</code></td><td>ノードがシーンツリーから外れる直前</td></tr></tbody></table></div>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>親子間で <code>_ready()</code> が呼ばれる順番</p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Godot の <code>_ready()</code> は <strong>子ノードから先</strong> に実行され、すべての子が揃ってから親ノードの <code>_ready()</code> が呼ばれます。そのため、親の <code>_ready()</code>（または <code>@onready</code> 変数）から子ノードを安全に参照できます。</p>
+</div>
+</blockquote>
+<h3 id="prefab-vs-シーンのネスト継承packedscene">Prefab vs シーンのネスト・継承（PackedScene）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#prefab-vs-シーンのネスト継承packedscene" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Unity では「レベル全体を表す <strong>Scene</strong>」と「再利用するオブジェクトの塊である <strong>Prefab</strong>」が別の概念として分かれています。</p>
+<p>Godot には <strong>Prefab という概念そのものが存在しません</strong>。代わりに、<strong>すべてのシーン（<code>.tscn</code> / <code>PackedScene</code>）がそのままプレハブとして機能</strong>します。</p>
+<ul>
+<li>弾丸 1 発や UI ボタン 1 個だけの小さなシーンを作り、それを敵シーンやステージシーンの中に何度でもインスタンス化（ネスト）できる</li>
+<li>あるシーンを元に差分だけを上書きしたい場合は、Unity の Prefab Variant に相当する <strong>Inherited Scene（継承シーン）</strong> を作成できる</li>
+<li>実行時の動的生成（Unity の <code>Instantiate()</code>）は、<code>preload(&quot;res://bullet.tscn&quot;).instantiate()</code> と <code>add_child()</code> で行う</li>
+</ul>
+<h3 id="scriptableobject-vs-resource">ScriptableObject vs Resource<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#scriptableobject-vs-resource" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Unity でアイテムデータやエネミーステータスなどのデータコンテナとして活躍する <code>ScriptableObject</code> は、Godot では <strong><code>Resource</code></strong>（テキスト形式 <code>.tres</code> またはバイナリ形式 <code>.res</code>）がそのまま対応します。</p>
+<ul>
+<li><code>extends Resource</code> と <code>class_name ItemData</code> を宣言したスクリプトを作成し、<code>@export</code> 変数を定義する</li>
+<li>ファイルシステムドックから <code>ItemData</code> 型のリソースファイル（例: <code>sword.tres</code>）を作成し、インスペクター上で値を編集できる</li>
+<li>複数のシーンやノードから同じ <code>.tres</code> を参照・共有でき、セーブデータ用途にもそのまま応用できる</li>
+</ul>
+<h3 id="イベント連携unityevent--c-event-vs-signalとグローバル管理autoload">イベント連携（UnityEvent / C# Event vs Signal）とグローバル管理（Autoload）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#イベント連携unityevent--c-event-vs-signalとグローバル管理autoload" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="signal-とcall-down-signal-up">Signal と「Call down, signal up」<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#signal-とcall-down-signal-up" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Unity の <code>UnityEvent</code> や C# の <code>event</code> / <code>Action</code> に対応する仕組みが、Godot の <strong>Signal（シグナル）</strong> です。ボタンの <code>pressed</code> やエリア進入の <code>body_entered</code> など、組み込みノードの多くが標準でシグナルを備えています。</p>
+<p>シグナルはエディターの「ノード」タブから GUI で接続することも、コードから <code>connect()</code> することも可能です。Godot ではノード間の依存を疎結合に保つための原則として、次の言葉がよく使われます。</p>
+<blockquote>
+<p><strong>Call down, signal up（下には関数呼び出し、上にはシグナル）</strong></p>
+<ul>
+<li><strong>親 → 子</strong>: 親は子ノードのメソッドを直接呼び出す（子は親の実装を知っている前提でよい）</li>
+<li><strong>子 → 親</strong>: 子は <code>get_parent()</code> で親を直接触らず、<strong>シグナルを発火（<code>emit()</code>）して親に受け取ってもらう</strong></li>
+</ul>
+</blockquote>
+<p>このルールを守ると、子シーン単体でもテスト実行（<code>F6</code>）しやすくなり、Unity の Prefab 以上に部品の再利用性が高まります。</p>
+<h4 id="autoloadシングルトン相当">Autoload（シングルトン相当）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#autoloadシングルトン相当" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Unity で画面遷移をまたいで残したいマネージャーオブジェクト（AudioManager、GameState など）を作る場合、<code>Singleton</code> パターンと <code>DontDestroyOnLoad</code> を組み合わせることが多いと思います。</p>
+<p>Godot では <strong>プロジェクト設定 → グローバル → オートロード（Autoload）</strong> にスクリプトやシーンを登録するだけで、SceneTree のルート直下に常駐し、どこからでも名前指定でアクセスできるシングルトンとして機能します。</p>
+<hr/>
+<h2 id="3-プログラミング言語と開発体験">3. プログラミング言語と開発体験<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-プログラミング言語と開発体験" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="対応言語c-vs-gdscript--c-net--gdextension">対応言語（C# vs GDScript / C# (.NET) / GDExtension）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#対応言語c-vs-gdscript--c-net--gdextension" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Unity のゲームスクリプトは実質 <strong>C# 一択</strong>（高速化には Jobs / Burst やネイティブプラグイン）ですが、Godot は用途に応じて複数の言語を選べます。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>言語</th><th>導入ビルド</th><th>特徴</th></tr></thead><tbody><tr><td><strong>GDScript</strong></td><td>Standard / .NET 共通</td><td>Godot 専用の Python 風スクリプト言語。静的型付けにも対応し、エディター統合が最も深い</td></tr><tr><td><strong>C#（.NET）</strong></td><td>.NET 版（4.8 では .NET 10 ベース）</td><td>Unity 経験者に馴染み深い言語。NuGet パッケージ利用や高速な数値処理にも強い</td></tr><tr><td><strong>GDExtension（C++ / Rust 等）</strong></td><td>Standard / .NET 共通</td><td>エンジン本体を再ビルドせずにネイティブライブラリを拡張組み込みできる仕組み</td></tr></tbody></table></div>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Unity 経験者は C# と GDScript のどちらから始めるべきか？ </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>既存の C# 資産を活かしたい場合や、複雑なロジック・型安全性を重視する大規模開発では C#（.NET 版）も有力です。ただし、<strong>最初は GDScript から触れてみることを強くおすすめします</strong>。</p>
+<ul>
+<li>公式ドキュメントやコミュニティの解説・アセットの大半が GDScript 前提</li>
+<li>インデントベースで記述量が少なく、型アノテーション（<code>var speed: float = 5.0</code>）を付ければ補完・型チェックも効く</li>
+<li>ビルド待ち時間がほぼゼロで、Web（WebAssembly）出力にも対応している（C# 版の Web 出力制限については後述）</li>
+</ul>
+</div>
+</blockquote>
+<p>同じ「移動＋イベント発火」を Unity（C#）と Godot（GDScript）で書き比べると、対応関係がよく分かります。</p>
+<p><strong>Unity（C# / <code>MonoBehaviour</code>）:</strong></p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="csharp" data-theme="github-light github-dark"><code data-language="csharp" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">using</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> System</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">;</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">using</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> UnityEngine</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">;</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> PlayerController</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> : </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">MonoBehaviour</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">{</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">    [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">SerializeField</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> float</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> speed</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;"> 5.0f</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">;</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">    private</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> CharacterController</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> _controller</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">;</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">    public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> event</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> Action</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">&lt;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">> </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">OnDamaged</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">;</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">    private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> Awake</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">()</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">    {</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">        _controller </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> GetComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">CharacterController</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">>();</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">    }</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">    private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> FixedUpdate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">()</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">    {</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">        float</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> x</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> Input.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">GetAxisRaw</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;">&quot;Horizontal&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">);</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">        float</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> z</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> Input.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">GetAxisRaw</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;">&quot;Vertical&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">);</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">        Vector3</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> dir</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> Vector3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">(x, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;">0f</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">, z).normalized;</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">        _controller.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">SimpleMove</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">(dir </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">*</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> speed);</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">    }</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">    public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> TakeDamage</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">int</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> amount</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">)</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">    {</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">        OnDamaged</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">?</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">Invoke</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">(amount);</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">    }</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">}</span></span></code></pre></figure>
+<p><strong>Godot（GDScript / <code>CharacterBody3D</code>）:</strong></p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="gdscript" data-theme="github-light github-dark"><code data-language="gdscript" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">class_name</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> PlayerController</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">extends</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> CharacterBody3D</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">signal</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> damaged</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">(amount: </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">)</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">@export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> var</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> speed: </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">float</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;"> 5.0</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">@onready</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> var</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> mesh: </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">MeshInstance3D</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> $</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;">MeshInstance3D</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">func</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> _physics_process</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">(_delta: </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">float</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">-></span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> void</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">:</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">	var</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> input_dir: </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">Vector2</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> Input</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">get_vector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;">&quot;move_left&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;">&quot;move_right&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;">&quot;move_up&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;">&quot;move_down&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">)</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">	var</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> direction: </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">Vector3</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> (transform</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">basis </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">*</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> Vector3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">(input_dir</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">x, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;">0.0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">, input_dir</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">y))</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">normalized</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">()</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">	velocity</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">x </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> direction</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">x </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">*</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> speed</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">	velocity</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">z </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> direction</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">z </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">*</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> speed</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">	move_and_slide</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">()</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">func</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> take_damage</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">(amount: </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">-></span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> void</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">:</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">	damaged</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">emit</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">(amount)</span></span></code></pre></figure>
+<ul>
+<li><code>[SerializeField]</code> → <strong><code>@export</code></strong></li>
+<li><code>Awake()</code> での <code>GetComponent&lt;T>()</code> → <strong><code>@onready</code></strong>（<code>$子ノード名</code> は <code>get_node(&quot;子ノード名&quot;)</code> の短縮記法）</li>
+<li><code>event Action&lt;int></code> → <strong><code>signal damaged(amount: int)</code></strong>（発火は <code>.emit()</code>）</li>
+</ul>
+<h3 id="エディター統合ビルド待ち時間デバッグ体験">エディター統合・ビルド待ち時間・デバッグ体験<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#エディター統合ビルド待ち時間デバッグ体験" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Unity</strong>: Visual Studio / Rider / VS Code などの外部 IDE が前提。C# を少し書き換えるだけでもコンパイルと Domain Reload の待ち時間が発生しやすい（Enter Play Mode Options での短縮設定はあるが注意点が残る）。</li>
+<li><strong>Godot</strong>: エディター内に <strong>GDScript 専用エディター・デバッガー・オフライン API ドキュメント検索（<code>F1</code>）</strong> が最初から統合されている（もちろん VS Code / Rider を外部エディターとして連携することも可能）。GDScript なら保存からプレイ起動までが一瞬で終わるため、試行錯誤のテンポが非常に速くなります。</li>
+</ul>
+<p>また、Godot ではエディター上で <strong>現在開いているシーン単体だけを即座にテスト実行（<code>F6</code>）</strong> できます。Unity でテスト用シーンをわざわざ用意する手間が減ります。</p>
+<h3 id="プロジェクト構造とバージョン管理gitとの相性">プロジェクト構造とバージョン管理（Git）との相性<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#プロジェクト構造とバージョン管理gitとの相性" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>項目</th><th>Unity</th><th>Godot</th></tr></thead><tbody><tr><td>アセット管理ファイル</td><td>すべてのアセットに <code>.meta</code> ファイルが必須</td><td><strong><code>.meta</code> ファイル不要</strong>（UID やインポート設定は <code>.import</code> やファイル内ヘッダーで管理）</td></tr><tr><td>シーン / データ形式</td><td>YAML だが長大でコンフリクト解消が難しい</td><td><code>.tscn</code> / <code>.tres</code> が <strong>人間にも読みやすく diff を追いやすい</strong> テキスト形式</td></tr><tr><td>キャッシュ除外</td><td><code>Library/</code>、<code>Temp/</code>、<code>Obj/</code> 等を <code>.gitignore</code></td><td><code>.godot/</code> を <code>.gitignore</code> するだけで非常に軽量</td></tr><tr><td>パス参照</td><td><code>Assets/...</code></td><td><strong><code>res://...</code></strong>（プロジェクトルート）、<strong><code>user://...</code></strong>（セーブデータ等のユーザー領域）</td></tr></tbody></table></div>
+<p>チーム開発や Git での履歴管理において、<code>.meta</code> ファイル漏れや大規模キャッシュに悩まされにくい点は Godot の大きな強みです。</p>
+<hr/>
+<h2 id="4-2d-ゲーム開発機能">4. 2D ゲーム開発機能<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4-2d-ゲーム開発機能" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="2d-専用レンダラーと座標系の違い">2D 専用レンダラーと座標系の違い<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2d-専用レンダラーと座標系の違い" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Unity は本質的に <strong>3D 空間上に 2D 要素を配置する設計</strong> です（単位はワールドユニット、1 ユニット ≒ 1 メートル相当、<strong>Y 軸上向き</strong>）。</p>
+<p>一方、Godot は <strong>3D とは完全に独立した 2D 専用エンジン</strong> を備えており、ピクセル座標をそのまま扱えます。</p>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Unity 経験者が最初に引っかかる座標系の違い </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Godot の 2D 空間は、<strong>左上が原点 <code>(0, 0)</code> で、Y 軸が下向きに正</strong> です（Web や多くの 2D グラフィックライブラリと同じ）。</p>
+<p>そのため、ジャンプなどの上方向の移動は <code>velocity.y = -jump_power</code> のように <strong>マイナス方向</strong> になります。</p>
+</div>
+</blockquote>
+<p>なお、3D モデルと 2D スプライトを同じシーンに混ぜて 2D ライティングを当てるような表現（Unity 6.3 の URP 2D における「Render 3D as 2D」等）については、Unity も独自の進化を続けています。純粋な 2D ゲームやピクセルアート作品では Godot のシンプルさが際立ちます。</p>
+<h3 id="タイルマップ2d-アニメーション2d-ライティング">タイルマップ・2D アニメーション・2D ライティング<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#タイルマップ2d-アニメーション2d-ライティング" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>タイルマップ</strong>: Unity の <code>Tilemap</code>（Grid 配下）に対し、Godot 4.3 以降はレイヤーごとに独立ノードとして配置する <strong><code>TileMapLayer</code></strong> が標準になっています。オートタイル（Terrain）や物理コリジョン、ナビゲーションメッシュをタイル単位で直接持たせることができます。</li>
+<li><strong>2D ボーンアニメーション</strong>: <code>Skeleton2D</code> + <code>Bone2D</code> + <code>Polygon2D</code> を標準装備しており、追加パッケージなしでボーン入りスプライトの制御ができます。</li>
+<li><strong>2D ライティング・シャドウ</strong>: <code>PointLight2D</code>・<code>DirectionalLight2D</code>・<code>LightOccluder2D</code>・<code>CanvasModulate</code> を置くだけで、法線マップ対応の 2D 光源とリアルタイム影が扱えます。</li>
+<li><strong>ドット絵（ピクセルアート）</strong>: テクスチャフィルタ（Nearest）のプロジェクト一括設定や整数スケーリングのストレッチモードが最初から整っており、ボケやドット崩れを防ぎやすい構成です。</li>
+</ul>
+<hr/>
+<h2 id="5-3d-グラフィックスと表現機能">5. 3D グラフィックスと表現機能<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5-3d-グラフィックスと表現機能" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="レンダリングパイプラインurp--hdrp-vs-forward--mobile--compatibility">レンダリングパイプライン（URP / HDRP vs Forward+ / Mobile / Compatibility）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#レンダリングパイプラインurp--hdrp-vs-forward--mobile--compatibility" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Unity ではプロジェクト作成時や後から <strong>URP</strong>（Render Graph 基盤でモバイル〜PC を広くカバー）や <strong>HDRP</strong>（PC・コンソール向けハイエンド）を選び、アセットやシェーダー構成を調整します。</p>
+<p>Godot では複雑なレンダリングアセットを組む必要はなく、プロジェクト設定から <strong>3 種類のレンダリングメソッドを切り替えるだけ</strong> です。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Godot レンダリングメソッド</th><th>主なターゲット</th><th>グラフィックス API</th><th>特徴</th></tr></thead><tbody><tr><td><strong>Forward+</strong></td><td>PC・ハイエンド環境</td><td>Vulkan / Direct3D 12 / Metal</td><td>多数のリアルタイム光源、SDFGI / VoxelGI、高度なポストプロセスに対応</td></tr><tr><td><strong>Mobile</strong></td><td>iOS / Android / スタンドアロン VR</td><td>Vulkan / Direct3D 12 / Metal</td><td>モバイル GPU 向けに最適化。Meta Quest 等の VR でも主力</td></tr><tr><td><strong>Compatibility</strong></td><td>Web / 旧世代 PC・モバイル</td><td>OpenGL 3 / OpenGL ES 3 / WebGL 2</td><td>互換性と起動の軽さ重視。高度な一部 3D 機能は制限される</td></tr></tbody></table></div>
+<h3 id="ライティングgiポストプロセス">ライティング・GI・ポストプロセス<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#ライティングgiポストプロセス" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Unity では Baked Lightmap / Adaptive Probe Volumes に加えて、Volume コンポーネントでポストプロセスを制御します。</p>
+<p>Godot では <strong><code>WorldEnvironment</code> ノードを 1 つ配置し、<code>Environment</code> リソースを編集するだけ</strong> で、空（Sky）、フォグ（Fog / Volumetric Fog）、ブルーム、SSAO、SSR、グロー、トーンマッピング、色調補正までを 1 か所にまとめて直感的に設定できます。</p>
+<p>GI（グローバルイルミネーション）も用途別に 3 方式が標準内蔵されています。</p>
+<ul>
+<li><strong><code>LightmapGI</code></strong>: 静的オブジェクト向けの高品質なベイク済みライトマップ（Unity の Baked Lightmap 相当）</li>
+<li><strong><code>VoxelGI</code></strong>: 中〜小規模のシーン向けのリアルタイム GI（更新・ベイクが比較的軽量）</li>
+<li><strong><code>SDFGI</code></strong>: 広大な屋外シーン向けのリアルタイム動的 GI（ベイク不要）</li>
+</ul>
+<p>さらに Godot 4.7〜4.8 では <code>AreaLight3D</code>、ネイティブ HDR 出力、マルチバウンス AO、スクリーンスペース・コンタクトシャドウ、テクスチャミップストリーミングなどの近代化も大きく進んでいます。</p>
+<p>一方、<strong>超大規模オープンワールドのストリーミングや AAA 級のフォトリアル表現、商用向けの細かい描画最適化・プロファイリング基盤の成熟度</strong> という点では、Unity（特に HDRP や Render Graph 最適化済み URP）に依然として強みがあります。</p>
+<h3 id="シェーダーとパーティクルshader-graph--vfx-graph-vs-visualshader--gpuparticles">シェーダーとパーティクル（Shader Graph / VFX Graph vs VisualShader / GPUParticles）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#シェーダーとパーティクルshader-graph--vfx-graph-vs-visualshader--gpuparticles" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>シェーダー</strong>:
+<ul>
+<li>Unity の <code>Shader Graph</code> に対応するのが <strong><code>VisualShader</code></strong>（ノードベース）。</li>
+<li>コードで書く場合は HLSL / ShaderLab の代わりに、GLSL 風で定型記述がずっと短い <strong>Godot Shading Language（<code>.gdshader</code>）</strong> を使います。<code>StandardMaterial3D</code> から「ShaderMaterial へ変換」できるため、既存マテリアルの改造も手軽です。</li>
+</ul>
+</li>
+<li><strong>パーティクル</strong>:
+<ul>
+<li>Unity の <code>ParticleSystem</code>（Shuriken）と <code>VFX Graph</code> に対し、Godot は <strong><code>GPUParticles3D</code></strong>（GPU 演算で大量粒子・サブエミッター・アトラクター等に対応）と <strong><code>CPUParticles3D</code></strong>（Compatibility 環境や低スペック端末向け）を使い分けます。Godot 4.8 ではネイティブの <strong><code>Trail3D</code></strong> ノードも追加され、軌跡表現も扱いやすくなりました。</li>
+</ul>
+</li>
+</ul>
+<h3 id="3d-アセット取り込みfbx--gltf--blender-連携">3D アセット取り込み（FBX / glTF / Blender 連携）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3d-アセット取り込みfbx--gltf--blender-連携" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Unity</strong>: <strong>FBX</strong> が業界標準のワークフロー。Blender 等のデータは FBX 出力して取り込む運用が一般的です。</li>
+<li><strong>Godot</strong>: オープン規格である <strong>glTF 2.0（<code>.glb</code> / <code>.gltf</code>）</strong> を第一級フォーマットとして推奨しています。さらに Blender がインストールされていれば <strong><code>.blend</code> ファイルをそのままプロジェクトに置くだけで自動変換・インポート</strong> されます（FBX も内蔵インポーターで直接対応）。</li>
+</ul>
+<hr/>
+<h2 id="6-物理演算アニメーションuiオーディオ">6. 物理演算・アニメーション・UI・オーディオ<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#6-物理演算アニメーションuiオーディオ" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="物理エンジンphysx--box2d-vs-godot-physics--jolt-physics">物理エンジン（PhysX / Box2D vs Godot Physics / Jolt Physics）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#物理エンジンphysx--box2d-vs-godot-physics--jolt-physics" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Unity</strong>: 3D は <strong>PhysX</strong>（DOTS/ECS では Unity Physics / Havok）、2D は <strong>Box2D</strong>（Unity 6.3 ではマルチスレッド・決定論を強化した Box2D v3 ベースの Low-Level 2D Physics も利用可能）。</li>
+<li><strong>Godot</strong>: 3D は <strong>Godot 4.6 以降、Jolt Physics がデフォルトの物理エンジンとして内蔵採用</strong> されました（従来の GodotPhysics3D へ戻すことも可能）。剛体シミュレーションの安定性・性能・VR での物理インタラクションが大きく向上しています。2D は Godot Physics 2D を使用します。</li>
+</ul>
+<p>物理オブジェクトの表現方法も、Unity 経験者が意識したい違いの 1 つです。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>用途</th><th>Unity</th><th>Godot（3D の例）</th></tr></thead><tbody><tr><td>物理法則に従って動く剛体</td><td><code>Rigidbody</code> + <code>Collider</code></td><td><code>RigidBody3D</code> + 子ノード <code>CollisionShape3D</code></td></tr><tr><td>スクリプトで制御するキャラクター</td><td><code>CharacterController</code></td><td><code>CharacterBody3D</code> + 子ノード <code>CollisionShape3D</code></td></tr><tr><td>動かない床・壁</td><td><code>Collider</code> のみ（Static）</td><td><code>StaticBody3D</code> + 子ノード <code>CollisionShape3D</code></td></tr><tr><td>侵入検知トリガー</td><td><code>Collider</code>（<code>isTrigger = true</code>）</td><td><strong><code>Area3D</code></strong> + 子ノード <code>CollisionShape3D</code></td></tr></tbody></table></div>
+<p>2D の場合はそれぞれ <code>RigidBody2D</code> / <code>CharacterBody2D</code> / <code>StaticBody2D</code> / <code>Area2D</code> + <code>CollisionShape2D</code> になります。</p>
+<h3 id="アニメーション制御経路探索animator--navmesh-vs-animationplayer--animationtree--navigation">アニメーション制御・経路探索（Animator / NavMesh vs AnimationPlayer / AnimationTree / Navigation）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#アニメーション制御経路探索animator--navmesh-vs-animationplayer--animationtree--navigation" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>アニメーション</strong>:
+<ul>
+<li>Unity では <code>Animation</code> / <code>Animator</code>（ステートマシン）/ <code>Timeline</code>（カットシーン）と機能が分かれています。</li>
+<li>Godot の <strong><code>AnimationPlayer</code></strong> は非常に万能で、モデルのリグだけでなく <strong>UI の透明度、ライトの色、音量、さらには「特定フレームでメソッドを呼ぶ」操作まで</strong> 1 つのタイムライン上でキーフレーム制御できます。</li>
+<li>キャラクターのステートマシンやブレンドツリーを組む場合は、<strong><code>AnimationTree</code></strong> を組み合わせて使います（Godot 4.6 以降で IK フレームワークも刷新されています）。</li>
+</ul>
+</li>
+<li><strong>経路探索（ナビゲーション）</strong>:
+<ul>
+<li>Unity の AI Navigation（<code>NavMeshSurface</code> / <code>NavMeshAgent</code>）に対し、Godot は <strong><code>NavigationRegion3D</code> / <code>NavigationAgent3D</code> / <code>NavigationServer</code></strong> が追加パッケージなしで標準内蔵されています（2D 用もあり）。</li>
+</ul>
+</li>
+</ul>
+<h3 id="ui-システムugui--ui-toolkit-vs-control-ノード">UI システム（uGUI / UI Toolkit vs Control ノード）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#ui-システムugui--ui-toolkit-vs-control-ノード" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Unity は現在、従来の <strong><code>uGUI</code>（Canvas + RectTransform）</strong> と、HTML/CSS ライクな <strong><code>UI Toolkit</code>（UXML / USS、Unity 6.3 で SVG ネイティブ対応やランタイムデータバインディングが強化）</strong> の 2 系統が併存しています。</p>
+<p>Godot の UI は <strong><code>Control</code> ノードに一本化</strong> されています。</p>
+<ul>
+<li>画面サイズ追従は <strong>Anchor / Offset</strong> と各種 <strong>Container</strong> ノード（<code>VBoxContainer</code>、<code>HBoxContainer</code>、<code>GridContainer</code>、<code>MarginContainer</code>、<code>CenterContainer</code> 等）を組み合わせて行う</li>
+<li>配色・フォント・余白などの見た目は <strong><code>Theme</code></strong> リソースで一括管理する（CSS に近い感覚）</li>
+<li>Godot 4.7 では、レイアウト再計算を起こさずに位置・回転・スケールをアニメーションできる Control オフセット変換も追加された</li>
+<li><strong>Godot エディター自身が <code>Control</code> ノードで作られている</strong> ため、ゲーム UI を組む知識がそのままエディター拡張ツール作りにも活きる</li>
+</ul>
+<h3 id="オーディオ機能audio-mixer-vs-audio-bus動的サウンド">オーディオ機能（Audio Mixer vs Audio Bus・動的サウンド）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#オーディオ機能audio-mixer-vs-audio-bus動的サウンド" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>Unity では <code>AudioSource</code> / <code>AudioListener</code> / <code>AudioMixer</code> を使います。</li>
+<li>Godot では再生用途に応じて <code>AudioStreamPlayer</code>（無指向 BGM・UI 用）/ <code>AudioStreamPlayer2D</code> / <code>AudioStreamPlayer3D</code> の 3 種類を使い分け、ルーティングとエフェクト（リバーブ、ローパス、コンプレッサー等）は下部の <strong>Audio</strong> パネルにある <strong>Audio Bus</strong> で管理します。</li>
+<li>さらに <code>AudioStreamInteractive</code>（条件遷移）/ <code>AudioStreamSynchronized</code>（複数トラック同期レイヤー）/ <code>AudioStreamPlaylist</code> が標準搭載されており、外部オーディオミドルウェアなしでも動的な BGM 制御を簡単に実装できます。</li>
+</ul>
+<hr/>
+<h2 id="7-マルチプレイヤーとプラットフォーム対応">7. マルチプレイヤーとプラットフォーム対応<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#7-マルチプレイヤーとプラットフォーム対応" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="ネットワークマルチプレイヤー機能">ネットワーク・マルチプレイヤー機能<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#ネットワークマルチプレイヤー機能" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Unity</strong>: <code>Netcode for GameObjects</code> / <code>Netcode for Entities</code>（Distributed Authority 対応等）に加え、<strong>Unity Gaming Services（Relay / Lobby / Matchmaker / Vivox 等）</strong> までクラウド側インフラとセットで公式提供されているのが強みです。</li>
+<li><strong>Godot</strong>: コア内蔵の <strong>High-Level Multiplayer API</strong>（<code>ENet</code> / <code>WebSocket</code> / <code>WebRTC</code>、<code>@rpc</code> アノテーション、<code>MultiplayerSpawner</code>、<code>MultiplayerSynchronizer</code>）により、追加パッケージなしで同期処理を書き始められます。ただし、P2P の穴あけ（NAT 越え）リレーやロビー・マッチメイキング機能は標準では含まれないため、自前サーバーまたは外部サービス（Steamworks、Nakama、Epic Online Services 等）と組み合わせる設計になります。</li>
+</ul>
+<h3 id="pc--モバイルiosandroid--webwebassembly出力">PC / モバイル（iOS・Android） / Web（WebAssembly）出力<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#pc--モバイルiosandroid--webwebassembly出力" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Windows / macOS / Linux / iOS / Android のネイティブ出力は両エンジンとも標準対応です。Godot ではエディターからエクスポートテンプレートを導入するだけで出力でき、ビルド時間・実行ファイルサイズともに非常に軽快です。</p>
+<p>Web（HTML5 / WebAssembly）出力は Godot の得意分野で、小〜中規模の 2D / 3D ブラウザゲームを軽く素早く公開しやすいのが特徴です。ただし、言語選択には重要な注意点があります。</p>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Godot 4 + C#（.NET）の Web 出力制限 </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Godot 4 では、<strong>C#（.NET 版）プロジェクトの Web（WebAssembly）出力は公式にはサポートされていません</strong>。</p>
+<p>ブラウザ公開（unityroom や itch.io での Web プレイ等）を前提とするプロジェクトでは、<strong>GDScript（Standard 版）</strong> を選択してください。</p>
+</div>
+</blockquote>
+<h3 id="vr--xr-対応openxrmeta-quest-など">VR / XR 対応（OpenXR・Meta Quest など）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#vr--xr-対応openxrmeta-quest-など" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Unity</strong>: Meta XR SDK、XR Interaction Toolkit、Building Blocks といった公式ツール群や日本語の解説・事例が圧倒的に豊富です（当サイトの <a href="../unity/" class="internal alias" data-slug="unity/index">Unity カテゴリ</a> でも多数の VR 記事を扱っています）。</li>
+<li><strong>Godot</strong>: <strong>OpenXR がエンジンコアに標準統合</strong> されており、<code>Mobile</code> レンダラーと <code>Godot XR Tools</code> や Meta 向けプラグインを組み合わせることで、Meta Quest 向けのスタンドアロン VR アプリを十分に開発できます。Android 版 Godot エディターを使えば、Quest ヘッドセット単体の上で直接開発・テストすることも可能です。</li>
+</ul>
+<p>実用・業務向けの VR 開発や豊富なサンプル活用なら依然 Unity が安心ですが、軽量に OpenXR を触りたい個人開発・プロトタイピングでは Godot も選択肢になります。</p>
+<h3 id="コンソール機対応の違い">コンソール機対応の違い<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#コンソール機対応の違い" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Unity</strong>: Nintendo Switch / PlayStation / Xbox に公式対応しています（各プラットフォームホルダーとの開発者登録および Unity Pro 以上のライセンス等が必要）。</li>
+<li><strong>Godot</strong>: MIT ライセンスのオープンソースであるため、<strong>秘密保持契約（NDA）が必須のコンソール向け SDK をエンジン本体に含めることができません</strong>。家庭用ゲーム機へ展開する場合は、Godot 創設者らが関わる <strong>W4 Games（W4 Consoles）</strong> などの商用ミドルウェアや移植パートナー企業を利用する形になります。</li>
+</ul>
+<hr/>
+<h2 id="8-エディター拡張とエコシステム">8. エディター拡張とエコシステム<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#8-エディター拡張とエコシステム" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="エディターの軽量さと拡張機能customeditor-vs-tool--editorplugin">エディターの軽量さと拡張機能（CustomEditor vs <code>@tool</code> / EditorPlugin）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#エディターの軽量さと拡張機能customeditor-vs-tool--editorplugin" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Godot を初めて起動した Unity 経験者が最も驚くのが、その <strong>軽さ</strong> です。エディター本体は約 100 MB 前後（Standard 版）の単一バイナリで動作し、インストールも起動も数秒で終わります。Godot 4.8 では 2D / 3D / Script などのメイン画面もフロート・ドッキング可能な柔軟なレイアウトに対応しました。</p>
+<p>エディター拡張の手軽さも特徴です。</p>
+<ul>
+<li><strong>エディター上でスクリプトを動かす</strong>: Unity の <code>[ExecuteAlways]</code> に対し、Godot はスクリプトの先頭に <strong><code>@tool</code></strong> と 1 行書くだけ</li>
+<li><strong>カスタムエディター・ドック・インスペクター拡張</strong>: Unity の <code>EditorWindow</code> / <code>CustomEditor</code> に対し、Godot は <strong><code>EditorPlugin</code></strong> を有効化するだけで、ゲーム UI と全く同じ <code>Control</code> ノードを使ってツール画面を構築可能</li>
+</ul>
+<h3 id="アセットパッケージ管理asset-store--upm-vs-asset-library">アセット・パッケージ管理（Asset Store / UPM vs Asset Library）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#アセットパッケージ管理asset-store--upm-vs-asset-library" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Unity</strong>: 長年培われた <strong>Unity Asset Store</strong> の規模は圧倒的です。高品質な 3D モデル・モーション・シェーダー・UI パック・完成済みシステムを有料で調達し、開発期間を大きく短縮できます。パッケージ管理は <strong>UPM（Unity Package Manager）</strong> が担当します。</li>
+<li><strong>Godot</strong>: エディター内から OSS プラグインやサンプルを導入できる <strong>Asset Library</strong>（および公式 Asset Store 統合の整備）がありますが、商用アセットの豊富さでは Unity に大きく譲ります。アセットを自作する・OSS を組み合わせて使う文化が強いのが特徴です。</li>
+</ul>
+<h3 id="補足ライセンスとソースコード公開範囲">（補足）ライセンスとソースコード公開範囲<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#補足ライセンスとソースコード公開範囲" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Godot</strong>: <strong>MIT ライセンス</strong>。完全無料、ロイヤリティなし、収益上限なし、将来的な規約変更リスクの心配もありません。必要に応じてエンジン本体の C++ ソースコードを直接読む・改変することも自由です。</li>
+<li><strong>Unity</strong>: 商用プロプライエタリ。Unity 6 では話題となったランタイムフィー（インストール課金）が撤回され、Personal プランは年間収益・調達額の一定上限まで無料で利用できますが、規模が大きくなると Pro / Enterprise のシート課金が必要になり、ライセンス規約やロードマップが企業の判断に依存します。</li>
+</ul>
+<hr/>
+<h2 id="9-まとめ用途別の選び方と用語対照表">9. まとめ：用途別の選び方と用語対照表<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#9-まとめ用途別の選び方と用語対照表" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="どちらを選ぶべきかジャンル開発規模別の目安">どちらを選ぶべきか（ジャンル・開発規模別の目安）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#どちらを選ぶべきかジャンル開発規模別の目安" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>Godot が特に向いているケース</strong></p>
+<ul>
+<li>2D ゲーム、ピクセルアート、インディー規模の 3D ゲームを作りたい</li>
+<li>軽量なエディターで、待ち時間なく高速にプロトタイピングしたい</li>
+<li>ブラウザ（Web）向けに軽いゲームを手軽に公開したい（GDScript 使用時）</li>
+<li>Git でのテキスト管理のしやすさや、オープンソース・ライセンスの自由度を重視したい</li>
+<li>ツールや UI を含め、自分たちの手で仕組みを理解しながらコンパクトに組みたい</li>
+</ul>
+<p><strong>Unity を選び続けるメリットが大きいケース</strong></p>
+<ul>
+<li>商用アセットストアの豊富なリソース（ツール・演出・システム）を活用して開発を加速したい</li>
+<li>Meta Quest 等の VR / AR 開発で、Meta XR SDK や豊富な日本語資料に頼りたい</li>
+<li>任天堂 / Sony / Microsoft 等のコンソール機への公式ルートでの展開を最初から見込んでいる</li>
+<li>モバイルゲームの広告 SDK・課金・解析などの商用運用エコシステムを重視したい</li>
+<li>ハイエンド 3D 表現や大規模マルチプレイヤー（UGS 連携含む）を本格的に組みたい</li>
+</ul>
+<h3 id="unity--godot-機能用語クイック対照表">Unity → Godot 機能・用語クイック対照表<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#unity--godot-機能用語クイック対照表" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>最後に、日々の開発でよく使う Unity の概念・API と Godot での対応先をチートシートとしてまとめます。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Unity</th><th>Godot</th><th>備考</th></tr></thead><tbody><tr><td><code>GameObject</code></td><td><code>Node</code></td><td>すべてのシーン要素の基底</td></tr><tr><td><code>Component</code></td><td>子ノード（<code>Node</code>）</td><td>役割別のノードを親子で組み合わせる</td></tr><tr><td><code>Transform</code></td><td><code>Node3D</code> / <code>Node2D</code></td><td>位置・回転・スケールを持つ基底ノード</td></tr><tr><td><code>Prefab</code></td><td>Scene（<code>.tscn</code> / <code>PackedScene</code>）</td><td>シーンとプレハブの区別はない</td></tr><tr><td><code>Prefab Variant</code></td><td>Inherited Scene（継承シーン）</td><td>元シーンの差分を上書きして再利用</td></tr><tr><td><code>ScriptableObject</code></td><td><code>Resource</code>（<code>.tres</code> / <code>.res</code>）</td><td>データアセット・カスタムリソース</td></tr><tr><td><code>Scene</code></td><td>Scene（<code>.tscn</code>）</td><td><code>get_tree().change_scene_to_file()</code> 等で遷移</td></tr><tr><td><code>Singleton</code> / <code>DontDestroyOnLoad</code></td><td>Autoload（オートロード）</td><td>プロジェクト設定から常駐登録</td></tr><tr><td><code>MonoBehaviour</code></td><td><code>Node</code> を継承したスクリプト</td><td>1 ノードにつきスクリプトは 1 つまで</td></tr><tr><td><code>Awake()</code> / <code>Start()</code></td><td><code>_ready()</code></td><td>子ノードの準備完了後に親が呼ばれる</td></tr><tr><td><code>Update()</code> / <code>FixedUpdate()</code></td><td><code>_process(delta)</code> / <code>_physics_process(delta)</code></td><td>描画フレーム / 固定物理フレーム</td></tr><tr><td><code>[SerializeField]</code></td><td><code>@export</code></td><td>インスペクター上に公開</td></tr><tr><td><code>GetComponent&lt;T>()</code></td><td><code>@onready var x = $Child</code> / <code>get_node()</code></td><td>子ノード参照</td></tr><tr><td><code>Instantiate()</code></td><td><code>packed_scene.instantiate()</code> + <code>add_child()</code></td><td>動的生成とツリー追加</td></tr><tr><td><code>Destroy()</code></td><td><code>queue_free()</code></td><td>フレーム末尾に安全に破棄</td></tr><tr><td><code>UnityEvent</code> / C# <code>event</code></td><td><code>signal</code></td><td>発火は <code>emit()</code>、接続は <code>connect()</code></td></tr><tr><td><code>Coroutine</code>（<code>IEnumerator</code>）</td><td><code>await</code>（例: <code>await get_tree().create_timer(1.0).timeout</code>）</td><td>非同期・待機処理</td></tr><tr><td><code>Rigidbody</code></td><td><code>RigidBody3D</code> / <code>RigidBody2D</code></td><td>Godot 4.6 以降の 3D は Jolt Physics</td></tr><tr><td><code>CharacterController</code></td><td><code>CharacterBody3D</code> / <code>CharacterBody2D</code></td><td><code>move_and_slide()</code> で移動・衝突解決</td></tr><tr><td><code>Collider</code>（<code>isTrigger = true</code>）</td><td><code>Area3D</code> / <code>Area2D</code> + <code>CollisionShape</code></td><td><code>body_entered</code> 等のシグナルで検知</td></tr><tr><td><code>Animation</code> / <code>Animator</code></td><td><code>AnimationPlayer</code> / <code>AnimationTree</code></td><td>任意プロパティ・関数呼び出しも制御可</td></tr><tr><td><code>Canvas</code> / <code>RectTransform</code></td><td><code>Control</code> / Container / <code>Theme</code></td><td>エディター自体も同じ UI 基盤</td></tr><tr><td><code>AudioSource</code> / <code>AudioMixer</code></td><td><code>AudioStreamPlayer</code>（2D/3D）/ Audio Bus</td><td>動的 BGM 用ストリームも標準内蔵</td></tr><tr><td><code>Shader Graph</code> / HLSL</td><td><code>VisualShader</code> / <code>.gdshader</code></td><td>GLSL 風で記述がシンプル</td></tr><tr><td><code>[ExecuteAlways]</code></td><td><code>@tool</code></td><td>スクリプト先頭に付けるだけでエディター動作</td></tr></tbody></table></div>
+<h3 id="参考リンク">参考リンク<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#参考リンク" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><a href="https://docs.godotengine.org/" class="external">Godot 公式ドキュメント<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></li>
+<li><a href="https://godotengine.org/" class="external">Godot Engine 公式サイト<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></li>
+<li><a href="https://docs.unity3d.com/ja/current/Manual/UnityManual.html" class="external">Unity Documentation（日本語）<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></li>
+<li>サイト内関連ページ:
+<ul>
+<li><a href="../Godot/install-with-godot-launcher" class="internal alias" data-slug="Godot/install-with-godot-launcher">Godot Launcher を使った Godot Engine のインストール</a></li>
+<li><a href="../unity/" class="internal alias" data-slug="unity/index">Unity カテゴリ</a></li>
+</ul>
+</li>
+</ul></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>グラフビュー</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-15" aria-expanded="true"><h3>目次</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-0"><a href="#1-はじめに比較の前提と全体サマリー" data-for="1-はじめに比較の前提と全体サマリー">1. はじめに（比較の前提と全体サマリー）</a></li><li class="depth-0"><a href="#2-設計思想と基本アーキテクチャ" data-for="2-設計思想と基本アーキテクチャ">2. 設計思想と基本アーキテクチャ</a></li><li class="depth-1"><a href="#gameobject--component-vs-node--scene-tree" data-for="gameobject--component-vs-node--scene-tree">GameObject / Component vs Node / Scene Tree</a></li><li class="depth-1"><a href="#prefab-vs-シーンのネスト継承packedscene" data-for="prefab-vs-シーンのネスト継承packedscene">Prefab vs シーンのネスト・継承（PackedScene）</a></li><li class="depth-1"><a href="#scriptableobject-vs-resource" data-for="scriptableobject-vs-resource">ScriptableObject vs Resource</a></li><li class="depth-1"><a href="#イベント連携unityevent--c-event-vs-signalとグローバル管理autoload" data-for="イベント連携unityevent--c-event-vs-signalとグローバル管理autoload">イベント連携（UnityEvent / C# Event vs Signal）とグローバル管理（Autoload）</a></li><li class="depth-0"><a href="#3-プログラミング言語と開発体験" data-for="3-プログラミング言語と開発体験">3. プログラミング言語と開発体験</a></li><li class="depth-1"><a href="#対応言語c-vs-gdscript--c-net--gdextension" data-for="対応言語c-vs-gdscript--c-net--gdextension">対応言語（C# vs GDScript / C# (.NET) / GDExtension）</a></li><li class="depth-1"><a href="#エディター統合ビルド待ち時間デバッグ体験" data-for="エディター統合ビルド待ち時間デバッグ体験">エディター統合・ビルド待ち時間・デバッグ体験</a></li><li class="depth-1"><a href="#プロジェクト構造とバージョン管理gitとの相性" data-for="プロジェクト構造とバージョン管理gitとの相性">プロジェクト構造とバージョン管理（Git）との相性</a></li><li class="depth-0"><a href="#4-2d-ゲーム開発機能" data-for="4-2d-ゲーム開発機能">4. 2D ゲーム開発機能</a></li><li class="depth-1"><a href="#2d-専用レンダラーと座標系の違い" data-for="2d-専用レンダラーと座標系の違い">2D 専用レンダラーと座標系の違い</a></li><li class="depth-1"><a href="#タイルマップ2d-アニメーション2d-ライティング" data-for="タイルマップ2d-アニメーション2d-ライティング">タイルマップ・2D アニメーション・2D ライティング</a></li><li class="depth-0"><a href="#5-3d-グラフィックスと表現機能" data-for="5-3d-グラフィックスと表現機能">5. 3D グラフィックスと表現機能</a></li><li class="depth-1"><a href="#レンダリングパイプラインurp--hdrp-vs-forward--mobile--compatibility" data-for="レンダリングパイプラインurp--hdrp-vs-forward--mobile--compatibility">レンダリングパイプライン（URP / HDRP vs Forward+ / Mobile / Compatibility）</a></li><li class="depth-1"><a href="#ライティングgiポストプロセス" data-for="ライティングgiポストプロセス">ライティング・GI・ポストプロセス</a></li><li class="depth-1"><a href="#シェーダーとパーティクルshader-graph--vfx-graph-vs-visualshader--gpuparticles" data-for="シェーダーとパーティクルshader-graph--vfx-graph-vs-visualshader--gpuparticles">シェーダーとパーティクル（Shader Graph / VFX Graph vs VisualShader / GPUParticles）</a></li><li class="depth-1"><a href="#3d-アセット取り込みfbx--gltf--blender-連携" data-for="3d-アセット取り込みfbx--gltf--blender-連携">3D アセット取り込み（FBX / glTF / Blender 連携）</a></li><li class="depth-0"><a href="#6-物理演算アニメーションuiオーディオ" data-for="6-物理演算アニメーションuiオーディオ">6. 物理演算・アニメーション・UI・オーディオ</a></li><li class="depth-1"><a href="#物理エンジンphysx--box2d-vs-godot-physics--jolt-physics" data-for="物理エンジンphysx--box2d-vs-godot-physics--jolt-physics">物理エンジン（PhysX / Box2D vs Godot Physics / Jolt Physics）</a></li><li class="depth-1"><a href="#アニメーション制御経路探索animator--navmesh-vs-animationplayer--animationtree--navigation" data-for="アニメーション制御経路探索animator--navmesh-vs-animationplayer--animationtree--navigation">アニメーション制御・経路探索（Animator / NavMesh vs AnimationPlayer / AnimationTree / Navigation）</a></li><li class="depth-1"><a href="#ui-システムugui--ui-toolkit-vs-control-ノード" data-for="ui-システムugui--ui-toolkit-vs-control-ノード">UI システム（uGUI / UI Toolkit vs Control ノード）</a></li><li class="depth-1"><a href="#オーディオ機能audio-mixer-vs-audio-bus動的サウンド" data-for="オーディオ機能audio-mixer-vs-audio-bus動的サウンド">オーディオ機能（Audio Mixer vs Audio Bus・動的サウンド）</a></li><li class="depth-0"><a href="#7-マルチプレイヤーとプラットフォーム対応" data-for="7-マルチプレイヤーとプラットフォーム対応">7. マルチプレイヤーとプラットフォーム対応</a></li><li class="depth-1"><a href="#ネットワークマルチプレイヤー機能" data-for="ネットワークマルチプレイヤー機能">ネットワーク・マルチプレイヤー機能</a></li><li class="depth-1"><a href="#pc--モバイルiosandroid--webwebassembly出力" data-for="pc--モバイルiosandroid--webwebassembly出力">PC / モバイル（iOS・Android） / Web（WebAssembly）出力</a></li><li class="depth-1"><a href="#vr--xr-対応openxrmeta-quest-など" data-for="vr--xr-対応openxrmeta-quest-など">VR / XR 対応（OpenXR・Meta Quest など）</a></li><li class="depth-1"><a href="#コンソール機対応の違い" data-for="コンソール機対応の違い">コンソール機対応の違い</a></li><li class="depth-0"><a href="#8-エディター拡張とエコシステム" data-for="8-エディター拡張とエコシステム">8. エディター拡張とエコシステム</a></li><li class="depth-1"><a href="#エディターの軽量さと拡張機能customeditor-vs-tool--editorplugin" data-for="エディターの軽量さと拡張機能customeditor-vs-tool--editorplugin">エディターの軽量さと拡張機能（CustomEditor vs @tool / EditorPlugin）</a></li><li class="depth-1"><a href="#アセットパッケージ管理asset-store--upm-vs-asset-library" data-for="アセットパッケージ管理asset-store--upm-vs-asset-library">アセット・パッケージ管理（Asset Store / UPM vs Asset Library）</a></li><li class="depth-1"><a href="#補足ライセンスとソースコード公開範囲" data-for="補足ライセンスとソースコード公開範囲">（補足）ライセンスとソースコード公開範囲</a></li><li class="depth-0"><a href="#9-まとめ用途別の選び方と用語対照表" data-for="9-まとめ用途別の選び方と用語対照表">9. まとめ：用途別の選び方と用語対照表</a></li><li class="depth-1"><a href="#どちらを選ぶべきかジャンル開発規模別の目安" data-for="どちらを選ぶべきかジャンル開発規模別の目安">どちらを選ぶべきか（ジャンル・開発規模別の目安）</a></li><li class="depth-1"><a href="#unity--godot-機能用語クイック対照表" data-for="unity--godot-機能用語クイック対照表">Unity → Godot 機能・用語クイック対照表</a></li><li class="depth-1"><a href="#参考リンク" data-for="参考リンク">参考リンク</a></li><li class="overflow-end"></li></ul></div><div class="backlinks"><h3>バックリンク</h3><ul id="list-2" class="overflow"><li><a href="../Godot/" class="internal">Godot Engine</a></li><li class="overflow-end"></li></ul></div></div><footer class><p><a href="https://labo.self-taught-code-tokushima.com/" target="_blank">Self-Taught CODE Labo / 徳島</a> © 2026</p><ul><li><a href="https://github.com/self-taught-code-tokushima">GitHub</a></li><li><a href="https://x.com/stc_tokushima">X</a></li></ul></footer></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function t(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function n(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",t),window.addCleanup(()=>a?.removeEventListener("click",t)),document.addEventListener("keydown",n),window.addCleanup(()=>document.removeEventListener("keydown",n))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,t){this.container=e;this.content=t;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),t=this.onMouseMove.bind(this),n=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),r=this.onTouchMove.bind(this),i=this.onTouchEnd.bind(this),s=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",t),document.addEventListener("mouseup",n),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",r,{passive:!1}),document.addEventListener("touchend",i),window.addEventListener("resize",s),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",t),()=>document.removeEventListener("mouseup",n),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",r),()=>document.removeEventListener("touchend",i),()=>window.removeEventListener("resize",s))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let t=this.createButton("+",()=>this.zoom(.1)),n=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(n),e.appendChild(o),e.appendChild(t),this.container.appendChild(e)}createButton(e,t){let n=document.createElement("button");return n.textContent=e,n.className="mermaid-control-button",n.addEventListener("click",t),window.addCleanup(()=>n.removeEventListener("click",t)),n}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let t=e.touches[0];this.startPan={x:t.clientX-this.currentPan.x,y:t.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let t=e.touches[0];this.currentPan={x:t.clientX-this.startPan.x,y:t.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let t=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),n=this.content.getBoundingClientRect(),o=n.width/2,r=n.height/2,i=t-this.scale;this.currentPan.x-=o*i,this.currentPan.y-=r*i,this.scale=t,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let t=this.content.querySelector("svg").getBoundingClientRect(),n=t.width/this.scale,o=t.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-n)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let t=y.default,n=new WeakMap;for(let r of e)n.set(r,r.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let c=n.get(s);c&&(s.innerHTML=c)}let r=T.reduce((s,c)=>(s[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c),s),{}),i=document.documentElement.getAttribute("saved-theme")==="dark";t.initialize({startOnLoad:!1,securityLevel:"loose",theme:i?"dark":"base",themeVariables:{fontFamily:r["--codeFont"],primaryColor:r["--light"],primaryTextColor:r["--darkgray"],primaryBorderColor:r["--tertiary"],lineColor:r["--darkgray"],secondaryColor:r["--secondary"],tertiaryColor:r["--tertiary"],clusterBkg:r["--light"],edgeLabelBackground:r["--highlight"]}}),await t.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let r=0;r<e.length;r++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=i.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},i=e[r],s=i.parentElement,c=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../postscript.js" type="module" data-persist="true"></script></html>

@@ -6,17 +6,23 @@
       <description>最新の10件 on Self-Taught CODE Tokushima Resources</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
+    <title>Godot Engine</title>
+    <link>https://docs.self-taught-code-tokushima.com/Godot/</link>
+    <guid>https://docs.self-taught-code-tokushima.com/Godot/</guid>
+    <description><![CDATA[ Godot Engine Godot Engine に関するドキュメントをまとめるカテゴリです。 概要・入門 Unity 経験者のための Godot Engine 機能比較 - Unity の知識をベースに Godot Engine の設計思想や各機能を比較・解説するガイド 環境構築 Godot Launcher を使った Godot Engine のインストール - Godot Launcher を用いて最新版の Godot Engine を導入する手順 . ]]></description>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Unity 経験者のための Godot Engine 機能比較</title>
+    <link>https://docs.self-taught-code-tokushima.com/Godot/unity-vs-godot</link>
+    <guid>https://docs.self-taught-code-tokushima.com/Godot/unity-vs-godot</guid>
+    <description><![CDATA[ この記事は、Unity での開発経験がある方に向けて、Unity の概念や機能を手がかりに Godot Engine の設計思想と機能 を理解するための比較ガイドです。 「Unity で言う〇〇は、Godot ではどう考えるのか？」「乗り換え・併用時に最初に戸惑いやすいポイントは何か？」を中心に整理しています。 1. ]]></description>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
     <title>STC/T Resources</title>
     <link>https://docs.self-taught-code-tokushima.com/</link>
     <guid>https://docs.self-taught-code-tokushima.com/</guid>
     <description><![CDATA[ STC/T Resources Self-Taught CODE Tokushima のリソースサイトへようこそ。 カテゴリ Unity - Unity ゲーム開発に関するドキュメント UnrealEngine - Unreal Engine ゲーム開発に関するドキュメント Godot - Godot Engine ゲーム開発に関するドキュメント Minecraft - Minecraft 関連のドキュメント Roblox - Roblox 開発に関するドキュメント Tools - 各種ツールの使い方 Research - 調査・研究 . ]]></description>
     <pubDate>Sat, 26 Dec 2026 06:09:12 GMT</pubDate>
-  </item><item>
-    <title>Godot Engine</title>
-    <link>https://docs.self-taught-code-tokushima.com/Godot/</link>
-    <guid>https://docs.self-taught-code-tokushima.com/Godot/</guid>
-    <description><![CDATA[ Godot Engine Godot Engine に関するドキュメントをまとめるカテゴリです。 環境構築 Godot Launcher を使った Godot Engine のインストール - Godot Launcher を用いて最新版の Godot Engine を導入する手順 . ]]></description>
-    <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
     <title>Godot Launcher を使った Godot Engine のインストール</title>
     <link>https://docs.self-taught-code-tokushima.com/Godot/install-with-godot-launcher</link>
@@ -30,10 +36,28 @@
     <description><![CDATA[ Universal Animation Library Universal Animation Library は、Quaternius が配布する 3D キャラクター向けのアニメーション素材集です。120 種類以上のアニメーションが、Unreal Engine・Godot・Unity で利用できる形式で書き出されています。汎用的なヒューマノイドリグに合わせて作られているため、リターゲットして利用できます。 主な特徴 収録モーション: 8 方向の移動、ジョグ、スプリント、押す、這う、泳ぐ、座る、死亡などに加え、戦闘・銃・エモートなども収録 ルートモーション: 有効なものと無効なものの 2 バー... ]]></description>
     <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
+    <title>マテリアル素材</title>
+    <link>https://docs.self-taught-code-tokushima.com/GameAssets/3D/Material</link>
+    <guid>https://docs.self-taught-code-tokushima.com/GameAssets/3D/Material</guid>
+    <description><![CDATA[ Community Material Pack Community Material Pack は、Curtis Holt 氏が Gumroad で無料配布している Blender 向けのマテリアル素材パックです。さまざまな用途に使えるマテリアルを収録した .blend ファイルを入手できます。 使い方 .blend ファイルをアセットライブラリ用のフォルダに追加すると、Blender の Asset Browser からシーンへドラッグ＆ドロップして利用できます。アセットライブラリは Edit &gt; Preferences &gt; File Paths で作成・管理できます。 File... ]]></description>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
     <title>3Dモデル素材</title>
     <link>https://docs.self-taught-code-tokushima.com/GameAssets/3D/Model</link>
     <guid>https://docs.self-taught-code-tokushima.com/GameAssets/3D/Model</guid>
     <description><![CDATA[ Human Base Meshes Human Base Meshes は、Blender 公式のデモファイルとして無料配布されている、人体のベースメッシュ集です。Blender Studio と Blender コミュニティによって提供されており、この記事で扱うバージョンは v1.4.1 です。人型キャラクターのモデリングやスカルプトを始めるための土台として利用できます。 主な特徴 収録内容: 全 25 点。平面ベースの Planar、基本的な形状の Primitives、リアル寄りの Realistic、デフォルメ調の Stylized の 4 カテゴリに分かれています。 モデルの種類: ... ]]></description>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Substance素材</title>
+    <link>https://docs.self-taught-code-tokushima.com/GameAssets/3D/Substance</link>
+    <guid>https://docs.self-taught-code-tokushima.com/GameAssets/3D/Substance</guid>
+    <description><![CDATA[ ambientCG ambientCG の Substance 一覧 は、無料の 3DCG アセットを配信する ambientCG のうち、Substance ファイル（substance）だけを人気順で表示するページです。ambientCG では PBR テクスチャや HDRI、3D モデルなども配布されていますが、この URL の一覧にそれらは含まれません。 主な特徴 配布形式: Substance グラフをパッケージ化したコンパイル済みの Substance マテリアル（.sbsar）。Substance Player や対応ソフトウェアで読み込んで利用します。 収録内容: 2026-1... ]]></description>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>テクスチャ素材</title>
+    <link>https://docs.self-taught-code-tokushima.com/GameAssets/3D/Texture</link>
+    <guid>https://docs.self-taught-code-tokushima.com/GameAssets/3D/Texture</guid>
+    <description><![CDATA[ ShareTextures ShareTextures は、PBR テクスチャや 3D モデル、アトラスを無料で配布している素材サイトです。建物の壁や床、小道具などの質感づくりに使える幅広い素材が揃っており、会員登録や支払いなしでダウンロードできます。 主な特徴 収録内容: 公式の About ページ（2026-12-23 時点）によると、1,600 点以上の無料テクスチャ、250 点以上の 3D モデル、50 点以上のアトラスが公開されています。 カテゴリ: 木材、金属、石膏、コンクリート、布、道路、屋根、壁、床のほか、表面の傷みを再現する Surface Imperfection や抽象的... ]]></description>
     <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
     <title>BGM・SE素材サイト</title>
@@ -41,30 +65,6 @@
     <guid>https://docs.self-taught-code-tokushima.com/GameAssets/Sounds</guid>
     <description><![CDATA[ ゲームで使えるBGM・SE素材サイト一覧 方針: 無料は幅広く。有料は運営・実績がはっきりしたものだけ。ライセンスは変わるので、使う直前に公式規約を確認すること。特に「動画OK」と「ゲーム組み込み・販売OK」は別物。 ゲームの音を組む3層の考え方 25+ サイト｜フリー音源で土台を作る: 国内定番の「効果音ラボ」「DOVA-SYNDROME」と海外の「Sonniss GDC（200GB超）」「Kenney」を組み合わせれば、プロトタイプから商用インディーまでほぼ無料で賄えます。 11 ストア｜有料アセットで統一感を出す: 「Unity Asset Store」「Ovani Sound」「BOO... ]]></description>
     <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Ternary Bonsai 27B</title>
-    <link>https://docs.self-taught-code-tokushima.com/AI/llm-for-laptop/ternary-bonsai-27b</link>
-    <guid>https://docs.self-taught-code-tokushima.com/AI/llm-for-laptop/ternary-bonsai-27b</guid>
-    <description><![CDATA[ Ternary Bonsai 27B prism-ml/Ternary-Bonsai-2.5-27B-GGUF · Hugging Face 動作確認した環境 RTX 4070 Laptop (8GB VRAM) Windows 11 Home メモリ 32GB どんなモデルか 2026年11月に公開されている Qwen3.8 27B がベースで、大きく圧縮している コーデイングがかなり強い Qwen2.5-Coder 7B と比べると世代が違う感じ 前提 NVIDIA ドライバを最新に更新 Git for Windows をインストール済み（git --version で確認） SSD の空... ]]></description>
-    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>RGB MoCap の導入手順</title>
-    <link>https://docs.self-taught-code-tokushima.com/AI/rgb-mocap</link>
-    <guid>https://docs.self-taught-code-tokushima.com/AI/rgb-mocap</guid>
-    <description><![CDATA[ RGB MoCap toyxyz/toyxyz_RGBMocap: Native Windows video motion capture, contact correction, humanoid retargeting, and FBX/VMD export. ]]></description>
-    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>教育版と統合版のワークフロー</title>
-    <link>https://docs.self-taught-code-tokushima.com/minecraft/education-bedrock-workflow</link>
-    <guid>https://docs.self-taught-code-tokushima.com/minecraft/education-bedrock-workflow</guid>
-    <description><![CDATA[ Minecraft 教育版と統合版のファイルの相互移行 教育版と統合版はベースは同じであるものの、そのままではインポートすることができません。 マインクラフトカップの作品等は公開されていますが、教育版であるため統合版では開くことができません。 一方で、教育版は学校での利用や CoderDojo のような場所が近所になければ利用するのは (費用面でも) 簡単ではありません。 完全にインポートできるわけではない 当然ながら、教育版には統合版とは異なる要素が含まれていますし、統合版は教育版よりもリリースも先に行われているため、ある時点では教育版には無い要素があります。 そのため、インポートしたときに... ]]></description>
-    <pubDate>Mon, 07 Sep 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Version Disambiguation 日本語機械翻訳</title>
-    <link>https://docs.self-taught-code-tokushima.com/minecraft/ScriptAPI/translated_docs/Version-Disambiguation-(from-Microsfot-Learn)</link>
-    <guid>https://docs.self-taught-code-tokushima.com/minecraft/ScriptAPI/translated_docs/Version-Disambiguation-(from-Microsfot-Learn)</guid>
-    <description><![CDATA[  このドキュメントは公式を機械翻訳したものです Version Disambiguation | Microsoft Learn 公式ページが日本語の機械翻訳に対応していなかったので一時的にこちらに複製しています。内容は更新されている可能性があるので、上記の公式のページも参照してください。 バージョン 判別 各種アドオンパックのJSONファイルには、それぞれ異なるバージョン情報が記載されています。 format_version と version の違い、あるいは min_engine_version や base_game_version について疑問に思ったことはありませんか？ なぜこれほ... ]]></description>
-    <pubDate>Tue, 21 Jul 2026 00:00:00 GMT</pubDate>
   </item>
     </channel>
   </rss>
